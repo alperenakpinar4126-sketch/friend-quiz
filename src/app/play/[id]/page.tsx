@@ -972,7 +972,7 @@ function PlayQuizContent() {
                                 >
                                   {hasChoice
                                     ? `${isCorrect ? "✓" : "✕"} ${opts[chosenIdx]}`
-                                    : `⏰ ${t.timeUp}`}
+                                    : "—"}
                                 </span>
                                 {!isCorrect && (
                                   <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-200">
