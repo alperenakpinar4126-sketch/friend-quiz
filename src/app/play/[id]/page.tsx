@@ -21,6 +21,7 @@ import {
 import { useLocale } from "@/components/LocaleProvider";
 import { ScoreCard } from "@/components/ScoreCard";
 import { ViralUnlockBar } from "@/components/ViralUnlockBar";
+import { AdSlot } from "@/components/AdSlot";
 import {
   resolveQuestionEmoji,
   resolveQuestionOptions,
@@ -973,6 +974,9 @@ function PlayQuizContent() {
               </button>
             )}
           </div>
+
+          {/* Ad slot between score/CTAs and leaderboard (hidden until AdSense is configured) */}
+          <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_RESULT} format="auto" />
 
           {/* 6-Friend Viral Unlock Bar */}
           <ViralUnlockBar attempts={leaderboard} target={6} />

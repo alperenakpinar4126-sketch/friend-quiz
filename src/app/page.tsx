@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useLocale } from "@/components/LocaleProvider";
+import { AdSlot } from "@/components/AdSlot";
 import { getSavedQuizzes, THEMES, type Quiz } from "@/lib/quiz-store";
 
 export default function HomePage() {
@@ -180,6 +181,9 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+
+      {/* Non-intrusive home ad slot (hidden until AdSense is configured) */}
+      <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME} format="horizontal" />
 
       {/* Recent quizzes */}
       {recentQuizzes.length > 0 && (

@@ -14,6 +14,7 @@ import {
   Users,
 } from "lucide-react";
 import { useLocale } from "@/components/LocaleProvider";
+import { AdSlot } from "@/components/AdSlot";
 import {
   getAttempts,
   getSavedQuizzes,
@@ -337,6 +338,9 @@ export default function DashboardPage() {
           );
         })}
       </div>
+
+      {/* Bottom dashboard ad slot (hidden until AdSense is configured) */}
+      <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_DASHBOARD} format="horizontal" />
     </div>
   );
 }

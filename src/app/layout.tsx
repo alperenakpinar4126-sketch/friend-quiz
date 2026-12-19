@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { LocaleProvider } from "@/components/LocaleProvider";
@@ -37,6 +38,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
   return (
     <html
       lang="tr"
@@ -44,6 +46,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col font-sans text-white">
+        {adsenseClient && (
+          <Script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
+        )}
         <LocaleProvider>
           <SiteHeader />
           <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
@@ -54,15 +64,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div className="font-semibold">
                 <span className="text-white/85">QuizPop</span> · 10 Dil · Viral Arkadaşlık Arenası
               </div>
-              <div className="flex items-center gap-4 font-semibold">
+              <div className="flex flex-wrap items-center justify-center gap-4 font-semibold">
                 <Link href="/create" className="transition hover:text-cyan-300">
                   + Test Oluştur
                 </Link>
-                <Link href="/play/demo" className="transition hover:text-fuchsia-300">
-                  Demo
+                <Link href="/dashboard" className="transition hover:text-fuchsia-300">
+                  Testlerim
                 </Link>
-                <Link href="/play/demo-open" className="transition hover:text-emerald-300">
-                  Açık Uçlu
+                <Link href="/privacy" className="transition hover:text-white">
+                  Gizlilik
+                </Link>
+                <Link href="/terms" className="transition hover:text-white">
+                  Şartlar
                 </Link>
               </div>
             </div>
