@@ -42,7 +42,7 @@ export async function generateMetadata({
         : "Klasik Kapışma (10 sn)";
 
   const title = `${quiz.creatorName}: Beni herkesten daha iyi tanıyor musun?`;
-  const description = `${quiz.questions.length} soru • ${modeLabel} • Hemen çöz ve liderlik tablosuna gir!`;
+  const description = `${quiz.questions.length} soru • ${modeLabel} • Bakalım ${quiz.creatorName} seni ne kadar tanıyor? Hemen çöz ve liderlik tablosuna gir!`;
 
   return {
     title,
