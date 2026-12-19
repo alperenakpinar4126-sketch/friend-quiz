@@ -10,12 +10,14 @@ import {
   Play,
   Plus,
   RefreshCw,
+  Trash2,
   Trophy,
   Users,
 } from "lucide-react";
 import { useLocale } from "@/components/LocaleProvider";
 import { AdSlot } from "@/components/AdSlot";
 import {
+  deleteQuizLocal,
   getAttempts,
   getOwnerToken,
   getSavedQuizzes,
@@ -30,6 +32,7 @@ export default function DashboardPage() {
   const [attemptsByQuiz, setAttemptsByQuiz] = useState<Record<string, Attempt[]>>({});
   const [loading, setLoading] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const loadAll = async () => {
     setLoading(true);
@@ -92,6 +95,28 @@ export default function DashboardPage() {
     } catch {
       // ignore
     }
+  };
+
+  const handleDelete = async (quiz: Quiz) => {
+    if (!window.confirm(t.confirmDeleteQuiz)) return;
+    setDeletingId(quiz.id);
+    try {
+      const token = getOwnerToken(quiz.id) ?? quiz.ownerToken ?? "";
+      const qs = token ? `?ownerToken=${encodeURIComponent(token)}` : "";
+      await fetch(`/api/quizzes/${encodeURIComponent(quiz.id)}${qs}`, {
+        method: "DELETE",
+      });
+    } catch {
+      // still remove locally even if offline
+    }
+    deleteQuizLocal(quiz.id);
+    setQuizzes((prev) => prev.filter((q) => q.id !== quiz.id));
+    setAttemptsByQuiz((prev) => {
+      const next = { ...prev };
+      delete next[quiz.id];
+      return next;
+    });
+    setDeletingId(null);
   };
 
   return (
@@ -279,6 +304,16 @@ export default function DashboardPage() {
                         : t.answerReview}
                     </span>
                   </Link>
+                  <button
+                    type="button"
+                    disabled={deletingId === quiz.id}
+                    onClick={() => handleDelete(quiz)}
+                    title={t.deleteQuiz}
+                    className="inline-flex items-center gap-1 rounded-full border border-rose-400/30 bg-rose-500/15 px-3 py-2 text-xs font-bold text-rose-200 transition hover:bg-rose-500/30 disabled:opacity-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    <span className="hidden sm:inline">{t.deleteQuiz}</span>
+                  </button>
                 </div>
               </div>
 

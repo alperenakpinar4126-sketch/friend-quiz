@@ -244,6 +244,39 @@ export function saveQuiz(quiz: Quiz): void {
   window.localStorage.setItem(QUIZZES_KEY, JSON.stringify(list.slice(0, 20)));
 }
 
+export function deleteQuizLocal(id: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    const quizzes = getSavedQuizzes().filter((q) => q.id !== id);
+    window.localStorage.setItem(QUIZZES_KEY, JSON.stringify(quizzes));
+
+    const rawAttempts = window.localStorage.getItem(ATTEMPTS_KEY);
+    if (rawAttempts) {
+      const parsed = JSON.parse(rawAttempts) as Attempt[];
+      window.localStorage.setItem(
+        ATTEMPTS_KEY,
+        JSON.stringify(parsed.filter((a) => a.quizId !== id))
+      );
+    }
+
+    const rawPlayed = window.localStorage.getItem(PLAYED_KEY);
+    if (rawPlayed) {
+      const playedMap = JSON.parse(rawPlayed) as Record<string, string>;
+      delete playedMap[id];
+      window.localStorage.setItem(PLAYED_KEY, JSON.stringify(playedMap));
+    }
+
+    const rawTokens = window.localStorage.getItem(OWNER_TOKENS_KEY);
+    if (rawTokens) {
+      const tokenMap = JSON.parse(rawTokens) as Record<string, string>;
+      delete tokenMap[id];
+      window.localStorage.setItem(OWNER_TOKENS_KEY, JSON.stringify(tokenMap));
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export function getQuizById(id: string): Quiz | null {
   if (id === "demo") return DEMO_QUIZ;
   if (id === "demo-versus") return DEMO_VERSUS_QUIZ;

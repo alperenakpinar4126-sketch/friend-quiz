@@ -140,6 +140,29 @@ export async function dbGetQuiz(id: string): Promise<Quiz | null> {
   return db.quizzes[id] ?? null;
 }
 
+export async function dbDeleteQuiz(id: string): Promise<void> {
+  const sb = getSupabaseConfig();
+  if (sb) {
+    const res = await fetch(
+      `${sb.url}/rest/v1/quizzes?id=eq.${encodeURIComponent(id)}`,
+      {
+        method: "DELETE",
+        headers: supabaseHeaders(sb.key),
+      }
+    );
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`Supabase delete quiz failed (${res.status}): ${text}`);
+    }
+    return;
+  }
+
+  const db = await readDb();
+  delete db.quizzes[id];
+  db.attempts = db.attempts.filter((a) => a.quizId !== id);
+  await writeDb(db);
+}
+
 export async function dbGetAttempts(quizId: string): Promise<Attempt[]> {
   const sb = getSupabaseConfig();
   if (sb) {

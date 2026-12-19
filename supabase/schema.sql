@@ -40,5 +40,5 @@ create policy "Allow public read attempts" on public.attempts for select using (
 create policy "Allow public insert attempts" on public.attempts for insert with check (true);
 create policy "Allow public update attempts" on public.attempts for update using (true);
 
-grant select, insert, update on public.quizzes to anon, authenticated;
-grant select, insert, update on public.attempts to anon, authenticated;
+grant select, insert, update, delete on public.quizzes to anon, authenticated;
+grant select, insert, update, delete on public.attempts to anon, authenticated;

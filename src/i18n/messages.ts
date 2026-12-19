@@ -104,6 +104,8 @@ export interface Messages {
   noParticipantsYet: string;
   openGradeAction: string;
   openQuizAction: string;
+  deleteQuiz: string;
+  confirmDeleteQuiz: string;
   // One-play lock
   alreadyPlayedTitle: string;
   alreadyPlayedDesc: string;
@@ -246,6 +248,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     noParticipantsYet: "Henüz kimse çözmedi. Linki paylaş!",
     openGradeAction: "Puanla (0–10)",
     openQuizAction: "Testi Aç",
+    deleteQuiz: "Sil",
+    confirmDeleteQuiz: "Bu testi ve tüm sonuçlarını kalıcı olarak silmek istediğine emin misin?",
     alreadyPlayedTitle: "Bu testi zaten çözdün! ✅",
     alreadyPlayedDesc: "Adil bir yarış için her teste yalnızca bir kez girilebilir. Güncel sıralama aşağıda!",
     duplicateNameError: "Bu isimle bu test zaten çözüldü. Lütfen başka bir isim veya takma ad gir.",
@@ -387,6 +391,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     noParticipantsYet: "No one has played yet. Share the link!",
     openGradeAction: "Grade (/10)",
     openQuizAction: "Open Quiz",
+    deleteQuiz: "Delete",
+    confirmDeleteQuiz: "Are you sure you want to permanently delete this quiz and all its results?",
     alreadyPlayedTitle: "You already played this quiz! ✅",
     alreadyPlayedDesc: "To keep it fair, each friend can only play once. Here is the live leaderboard!",
     duplicateNameError: "Someone already played with this name. Please pick another name.",
@@ -526,6 +532,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     noParticipantsYet: "暂无好友参加，快去分享链接吧！",
     openGradeAction: "去评分",
     openQuizAction: "打开测试",
+    deleteQuiz: "删除",
+    confirmDeleteQuiz: "确定要永久删除该测试及所有成绩吗？",
     alreadyPlayedTitle: "你已经做过这个测试啦！✅",
     alreadyPlayedDesc: "为了公平起见，每位好友只能参加一次。以下是最新排行榜！",
     duplicateNameError: "该昵称已被使用，请换一个名字。",
@@ -665,6 +673,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     noParticipantsYet: "Aún nadie jugó. ¡Comparte el enlace!",
     openGradeAction: "Puntuar (/10)",
     openQuizAction: "Abrir test",
+    deleteQuiz: "Eliminar",
+    confirmDeleteQuiz: "¿Seguro que quieres eliminar este test y todos sus resultados?",
     alreadyPlayedTitle: "¡Ya jugaste este test! ✅",
     alreadyPlayedDesc: "Para ser justos, solo se puede jugar una vez. ¡Mira el ranking actual!",
     duplicateNameError: "Ese nombre ya fue usado en este test. Elige otro.",
@@ -804,6 +814,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     noParticipantsYet: "अभी किसी ने नहीं खेला। लिंक शेयर करें!",
     openGradeAction: "स्कोर दें (/10)",
     openQuizAction: "क्विज़ खोलें",
+    deleteQuiz: "हटाएं",
+    confirmDeleteQuiz: "क्या आप इस क्विज़ और सभी परिणामों को स्थायी रूप से हटाना चाहते हैं?",
     alreadyPlayedTitle: "आप यह क्विज़ पहले ही खेल चुके हैं! ✅",
     alreadyPlayedDesc: "निष्पक्ष खेल के लिए हर दोस्त केवल एक बार खेल सकता है।",
     duplicateNameError: "इस नाम से पहले ही खेला जा चुका है। दूसरा नाम चुनें।",
@@ -943,6 +955,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     noParticipantsYet: "لم يلعب أحد بعد. شارك الرابط!",
     openGradeAction: "تقييم (/10)",
     openQuizAction: "فتح الاختبار",
+    deleteQuiz: "حذف",
+    confirmDeleteQuiz: "هل أنت متأكد من حذف هذا الاختبار وجميع نتائجه نهائياً؟",
     alreadyPlayedTitle: "لقد حللت هذا الاختبار بالفعل! ✅",
     alreadyPlayedDesc: "لضمان العدالة، يُسمح بمحاولة واحدة فقط لكل صديق.",
     duplicateNameError: "تم استخدام هذا الاسم بالفعل في هذا الاختبار. اختر اسماً آخر.",
@@ -1082,6 +1096,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     noParticipantsYet: "Ninguém jogou ainda. Compartilhe o link!",
     openGradeAction: "Avaliar (/10)",
     openQuizAction: "Abrir quiz",
+    deleteQuiz: "Excluir",
+    confirmDeleteQuiz: "Tem certeza de que deseja excluir este quiz e todos os resultados?",
     alreadyPlayedTitle: "Você já respondeu este quiz! ✅",
     alreadyPlayedDesc: "Para ser justo, cada pessoa pode jogar apenas uma vez.",
     duplicateNameError: "Esse nome já foi usado neste quiz. Escolha outro.",
@@ -1221,6 +1237,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     noParticipantsYet: "Personne n'a encore joué. Partage le lien !",
     openGradeAction: "Noter (/10)",
     openQuizAction: "Ouvrir",
+    deleteQuiz: "Supprimer",
+    confirmDeleteQuiz: "Veux-tu vraiment supprimer définitivement ce quiz et tous ses résultats ?",
     alreadyPlayedTitle: "Tu as déjà fait ce quiz ! ✅",
     alreadyPlayedDesc: "Pour que ce soit équitable, une seule tentative par ami est autorisée.",
     duplicateNameError: "Ce prénom a déjà été utilisé pour ce quiz. Choisis-en un autre.",
@@ -1360,6 +1378,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     noParticipantsYet: "Noch niemand hat gespielt. Teile den Link!",
     openGradeAction: "Bewerten (/10)",
     openQuizAction: "Öffnen",
+    deleteQuiz: "Löschen",
+    confirmDeleteQuiz: "Möchtest du dieses Quiz und alle Ergebnisse wirklich dauerhaft löschen?",
     alreadyPlayedTitle: "Du hast dieses Quiz schon gespielt! ✅",
     alreadyPlayedDesc: "Für ein faires Duell darf jeder nur einmal mitspielen.",
     duplicateNameError: "Dieser Name wurde bereits verwendet. Bitte wähle einen anderen.",
@@ -1499,6 +1519,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     noParticipantsYet: "아직 참여자가 없어요. 링크를 공유해 보세요!",
     openGradeAction: "채점하기 (/10)",
     openQuizAction: "퀴즈 열기",
+    deleteQuiz: "삭제",
+    confirmDeleteQuiz: "이 퀴즈와 모든 결과를 영구적으로 삭제할까요?",
     alreadyPlayedTitle: "이미 참여한 퀴즈예요! ✅",
     alreadyPlayedDesc: "공정한 대결을 위해 한 번만 참여할 수 있습니다. 최신 랭킹을 확인하세요!",
     duplicateNameError: "이미 사용된 이름입니다. 다른 이름을 입력해 주세요.",
