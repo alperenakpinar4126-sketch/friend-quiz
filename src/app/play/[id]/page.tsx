@@ -59,6 +59,7 @@ function PlayQuizContent() {
   const id = routeParams?.id ?? "";
   const searchParams = useSearchParams();
   const encoded = searchParams.get("d");
+  const openOwnerOnLoad = searchParams.get("owner") === "1";
 
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -136,7 +137,18 @@ function PlayQuizContent() {
         }
 
         const playedId = getPlayedAttemptId(found.id);
-        if (active && playedId) {
+        if (active && openOwnerOnLoad && found.mode === "open") {
+          setPhase("owner");
+          if (combined.length > 0) {
+            setGradingId(combined[0].id);
+            setGradingScores(
+              combined[0].ownerScores &&
+                combined[0].ownerScores.length === found.questions.length
+                ? combined[0].ownerScores
+                : found.questions.map(() => 5)
+            );
+          }
+        } else if (active && playedId) {
           const prevAttempt = combined.find((a) => a.id === playedId) ?? null;
           setExistingAttempt(prevAttempt);
           setPhase("already");
@@ -148,7 +160,7 @@ function PlayQuizContent() {
     return () => {
       active = false;
     };
-  }, [id, encoded]);
+  }, [id, encoded, openOwnerOnLoad]);
 
   const timeLimit = quiz ? getTimeLimit(quiz.mode) : 10;
   const currentQuestion = quiz ? quiz.questions[currentIdx] : null;
@@ -198,15 +210,33 @@ function PlayQuizContent() {
     setPhase("playing");
   };
 
-  const openOwnerPanel = () => {
+  const openOwnerPanel = async () => {
     if (!quiz) return;
-    const list = getAttempts(quiz.id);
-    setLeaderboard(list);
-    if (list.length > 0) {
-      setGradingId(list[0].id);
+    let combined = getAttempts(quiz.id);
+    try {
+      const res = await fetch(
+        `/api/attempts?quizId=${encodeURIComponent(quiz.id)}`,
+        { cache: "no-store" }
+      );
+      if (res.ok) {
+        const remote = (await res.json()) as Attempt[];
+        const merged = new Map<string, Attempt>();
+        for (const item of combined) merged.set(item.id, item);
+        for (const item of remote) merged.set(item.id, item);
+        combined = Array.from(merged.values()).sort(
+          (a, b) => b.score - a.score
+        );
+      }
+    } catch {
+      // keep local list if offline
+    }
+    setLeaderboard(combined);
+    if (combined.length > 0) {
+      setGradingId(combined[0].id);
       setGradingScores(
-        list[0].ownerScores && list[0].ownerScores.length === quiz.questions.length
-          ? list[0].ownerScores
+        combined[0].ownerScores &&
+          combined[0].ownerScores.length === quiz.questions.length
+          ? combined[0].ownerScores
           : quiz.questions.map(() => 5)
       );
     }

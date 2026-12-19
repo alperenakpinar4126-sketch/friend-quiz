@@ -256,7 +256,7 @@ export default function DashboardPage() {
                     <span>WhatsApp</span>
                   </a>
                   <Link
-                    href={`/play/${quiz.id}`}
+                    href={quiz.mode === "open" ? `/play/${quiz.id}?owner=1` : `/play/${quiz.id}`}
                     className={`inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r ${theme.gradient} px-4 py-2 text-xs font-extrabold text-white`}
                   >
                     {quiz.mode === "open" ? (
