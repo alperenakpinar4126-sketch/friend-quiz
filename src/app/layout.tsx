@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { LocaleProvider } from "@/components/LocaleProvider";
@@ -15,9 +16,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "QuizPop — Viral Friend Quiz Arena",
+  metadataBase: new URL("https://friend-quiz-gamma.vercel.app"),
+  title: "QuizPop — Arkadaşların Seni Gerçekten Tanıyor mu?",
   description:
-    "Create fun, gamified friend quizzes in 10 languages, challenge friends with combos and timers, and share Story-ready score cards.",
+    "30 saniyede 10 dilli testini kur, WhatsApp veya Story'de paylaş. Süreye karşı yarış, x3 kombo yap ve ilk 6 arkadaşını topla!",
+  openGraph: {
+    title: "QuizPop — Arkadaşların Seni Gerçekten Tanıyor mu?",
+    description:
+      "30 saniyede testini kur, WhatsApp'ta paylaş ve ilk 6 arkadaşını topla! Klasik, Bu mu O mu & Açık Uçlu (0–10 puanlama).",
+    type: "website",
+    siteName: "QuizPop",
+    locale: "tr_TR",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "QuizPop — Arkadaşların Seni Gerçekten Tanıyor mu?",
+    description:
+      "30 saniyede testini kur, WhatsApp'ta paylaş ve ilk 6 arkadaşını topla!",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -33,6 +49,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
             {children}
           </main>
+          <footer className="border-t border-white/10 bg-[#0b0d1f]/60 backdrop-blur-md">
+            <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-white/55 sm:flex-row sm:px-6">
+              <div className="font-semibold">
+                <span className="text-white/85">QuizPop</span> · 10 Dil · Viral Arkadaşlık Arenası
+              </div>
+              <div className="flex items-center gap-4 font-semibold">
+                <Link href="/create" className="transition hover:text-cyan-300">
+                  + Test Oluştur
+                </Link>
+                <Link href="/play/demo" className="transition hover:text-fuchsia-300">
+                  Demo
+                </Link>
+                <Link href="/play/demo-open" className="transition hover:text-emerald-300">
+                  Açık Uçlu
+                </Link>
+              </div>
+            </div>
+          </footer>
         </LocaleProvider>
       </body>
     </html>
