@@ -534,6 +534,10 @@ function PlayQuizContent() {
                   <span className="rounded-full bg-amber-500/25 px-3 py-1 text-xs font-black text-amber-200">
                     {t.pendingBadge}
                   </span>
+                ) : quiz.mode === "open" ? (
+                  <span className="rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-black text-cyan-200">
+                    {existingAttempt.score} / {quiz.questions.length * 10}
+                  </span>
                 ) : (
                   <span className="rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-black text-cyan-200">
                     {existingAttempt.score} {t.pointsLabel}
@@ -562,6 +566,55 @@ function PlayQuizContent() {
               )}
             </div>
           </div>
+
+          {/* Personal per-question breakdown for Open-Ended graded attempts */}
+          {quiz.mode === "open" &&
+            existingAttempt &&
+            existingAttempt.status === "graded" &&
+            existingAttempt.openAnswers && (
+              <div className="rounded-3xl border border-cyan-400/30 bg-white/[0.06] p-6 backdrop-blur-xl">
+                <div className="mb-4 flex items-center justify-between gap-2">
+                  <h3 className="text-lg font-black text-white">
+                    {t.answerReview}
+                  </h3>
+                  <span className="rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-black text-cyan-200">
+                    {existingAttempt.score} / {quiz.questions.length * 10}
+                  </span>
+                </div>
+                <div className="space-y-3">
+                  {quiz.questions.map((q, idx) => {
+                    const qScore = existingAttempt.ownerScores?.[idx] ?? 0;
+                    const pillClass =
+                      qScore >= 8
+                        ? "bg-emerald-500/25 text-emerald-200"
+                        : qScore >= 5
+                          ? "bg-cyan-500/25 text-cyan-200"
+                          : "bg-rose-500/25 text-rose-200";
+                    return (
+                      <div
+                        key={q.id}
+                        className="flex items-start justify-between gap-3 rounded-2xl border border-white/10 bg-black/25 px-4 py-3 text-sm"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-white/60">
+                            {t.questionOf} {idx + 1} · {resolveQuestionEmoji(q)}{" "}
+                            {resolveQuestionText(q, locale)}
+                          </div>
+                          <div className="mt-1 font-semibold text-white">
+                            “{existingAttempt.openAnswers?.[idx] ?? "—"}”
+                          </div>
+                        </div>
+                        <span
+                          className={`shrink-0 rounded-full px-3 py-1 text-xs font-black ${pillClass}`}
+                        >
+                          {qScore}/10
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
           <ViralUnlockBar attempts={leaderboard} target={6} />
 
@@ -1009,6 +1062,55 @@ function PlayQuizContent() {
           <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_RESULT} format="auto" />
 
           {/* 6-Friend Viral Unlock Bar */}
+          {/* Personal per-question breakdown for Open-Ended graded attempts */}
+          {quiz.mode === "open" &&
+            existingAttempt &&
+            existingAttempt.status === "graded" &&
+            existingAttempt.openAnswers && (
+              <div className="rounded-3xl border border-cyan-400/30 bg-white/[0.06] p-6 backdrop-blur-xl">
+                <div className="mb-4 flex items-center justify-between gap-2">
+                  <h3 className="text-lg font-black text-white">
+                    {t.answerReview}
+                  </h3>
+                  <span className="rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-black text-cyan-200">
+                    {existingAttempt.score} / {quiz.questions.length * 10}
+                  </span>
+                </div>
+                <div className="space-y-3">
+                  {quiz.questions.map((q, idx) => {
+                    const qScore = existingAttempt.ownerScores?.[idx] ?? 0;
+                    const pillClass =
+                      qScore >= 8
+                        ? "bg-emerald-500/25 text-emerald-200"
+                        : qScore >= 5
+                          ? "bg-cyan-500/25 text-cyan-200"
+                          : "bg-rose-500/25 text-rose-200";
+                    return (
+                      <div
+                        key={q.id}
+                        className="flex items-start justify-between gap-3 rounded-2xl border border-white/10 bg-black/25 px-4 py-3 text-sm"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-white/60">
+                            {t.questionOf} {idx + 1} · {resolveQuestionEmoji(q)}{" "}
+                            {resolveQuestionText(q, locale)}
+                          </div>
+                          <div className="mt-1 font-semibold text-white">
+                            “{existingAttempt.openAnswers?.[idx] ?? "—"}”
+                          </div>
+                        </div>
+                        <span
+                          className={`shrink-0 rounded-full px-3 py-1 text-xs font-black ${pillClass}`}
+                        >
+                          {qScore}/10
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
           <ViralUnlockBar attempts={leaderboard} target={6} />
 
           {/* 6-Slot Leaderboard */}
