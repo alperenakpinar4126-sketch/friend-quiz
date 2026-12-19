@@ -52,11 +52,21 @@ export async function generateMetadata({
       description,
       type: "website",
       siteName: "QuizPop",
+      images: [
+        {
+          url: `/play/${id}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: title,
+          type: "image/png",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [`/play/${id}/opengraph-image`],
     },
   };
 }

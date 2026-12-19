@@ -97,9 +97,7 @@ export default function OpengraphImage() {
               fontWeight: 900,
               lineHeight: 1.06,
               letterSpacing: "-0.03em",
-              background: "linear-gradient(90deg, #e879f9, #a78bfa, #22d3ee)",
-              backgroundClip: "text",
-              color: "transparent",
+              color: "#e879f9",
             }}
           >
             gerçekten tanıyor mu?
