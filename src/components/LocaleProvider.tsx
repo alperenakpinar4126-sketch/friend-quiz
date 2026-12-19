@@ -22,12 +22,12 @@ const STORAGE_KEY = "quizpop_locale_v1";
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 function detectInitialLocale(): Locale {
-  if (typeof window === "undefined") return "tr";
+  if (typeof window === "undefined") return "en";
   const saved = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
   if (saved && LOCALES.some((l) => l.code === saved)) return saved;
-  const nav = (window.navigator.language || "tr").slice(0, 2).toLowerCase();
+  const nav = (window.navigator.language || "en").slice(0, 2).toLowerCase();
   const match = LOCALES.find((l) => l.code === nav);
-  return match ? match.code : "tr";
+  return match ? match.code : "en";
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {

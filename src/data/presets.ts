@@ -27,6 +27,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Quel est mon week-end idéal ?",
       de: "Was ist mein perfektes Wochenende?",
       ko: "내가 가장 좋아하는 주말 계획은?",
+      ru: "Какой мой идеальный план на выходные?",
+      ja: "理想の週末の過ごし方は？",
     },
     options: {
       tr: ["Evde film & yemek", "Arkadaşlarla kafe", "Doğa yürüyüşü", "Gece dışarı çıkmak"],
@@ -39,6 +41,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Films & repas maison", "Café entre amis", "Randonnée nature", "Sortie nocturne"],
       de: ["Filme & Essen daheim", "Café mit Freunden", "Wandern in der Natur", "Nachts ausgehen"],
       ko: ["집에서 영화&배달", "친구들과 카페", "자연 산책", "밤새 놀기"],
+      ru: ["Фильмы и еда дома", "Кафе с друзьями", "Прогулка на природе", "Ночная тусовка"],
+      ja: ["おうち映画＆ごはん", "友達とカフェ", "自然ハイキング", "夜遊び"],
     },
   },
   {
@@ -56,6 +60,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Quel super-pouvoir choisirais-je ?",
       de: "Welche Superkraft würde ich wählen?",
       ko: "초능력이 생긴다면 내가 고를 것은?",
+      ru: "Какую суперспособность я бы выбрал?",
+      ja: "超能力が使えるならどれを選ぶ？",
     },
     options: {
       tr: ["Işınlanma", "Zihin okuma", "Zamanı durdurma", "Görünmezlik"],
@@ -68,6 +74,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Téléportation", "Télépathie", "Arrêter le temps", "Invisibilité"],
       de: ["Teleportation", "Gedankenlesen", "Zeit anhalten", "Unsichtbarkeit"],
       ko: ["순간이동", "독심술", "시간 정지", "투명인간"],
+      ru: ["Телепортация", "Чтение мыслей", "Остановка времени", "Невидимость"],
+      ja: ["瞬間移動", "心を読む", "時間停止", "透明人間"],
     },
   },
   {
@@ -85,6 +93,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Ma commande préférée à minuit ?",
       de: "Was bestelle ich nachts bei Hunger?",
       ko: "야식으로 가장 먼저 시키는 메뉴는?",
+      ru: "Что я закажу первым, если проголодаюсь ночью?",
+      ja: "夜中にお腹が空いたら最初に頼むものは？",
     },
     options: {
       tr: ["Pizza", "Burger & patates", "Döner / Dürüm", "Tatlı & çikolata"],
@@ -97,6 +107,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Pizza", "Burger & frites", "Wrap / Tacos", "Sucré & chocolat"],
       de: ["Pizza", "Burger & Pommes", "Döner / Wrap", "Süßes & Schokolade"],
       ko: ["피자", "버거 & 감튀", "랩 / 타코", "디저트 & 초콜릿"],
+      ru: ["Пицца", "Бургер и картошка", "Шаурма / Ролл", "Сладости и шоколад"],
+      ja: ["ピザ", "バーガー＆ポテト", "タコス / ラップ", "スイーツ＆チョコ"],
     },
   },
   {
@@ -114,6 +126,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Quel voyage de rêve je réserverais ?",
       de: "Welche Traumreise würde ich buchen?",
       ko: "당장 떠나고 싶은 여행 스타일은?",
+      ru: "Какое путешествие мечты я выберу первым?",
+      ja: "今すぐ行きたい旅行はどれ？",
     },
     options: {
       tr: ["Tokyo / Seul turu", "Avrupa şehir turu", "Tropik plaj", "Dağ kulübesi"],
@@ -126,6 +140,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Tokyo / Séoul", "Villes d'Europe", "Plage tropicale", "Chalet de montagne"],
       de: ["Tokio / Seoul", "Europas Städte", "Tropenstrand", "Berghütte"],
       ko: ["도쿄 / 서울 투어", "유럽 도시 여행", "휴양지 해변", "산속 오두막"],
+      ru: ["Токио / Сеул", "Города Европы", "Тропический пляж", "Домик в горах"],
+      ja: ["東京 / ソウル旅", "ヨーロッパ周遊", "南国ビーチ", "山のコテージ"],
     },
   },
   {
@@ -143,6 +159,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Qu'est-ce qui m'agace le plus vite ?",
       de: "Was nervt mich am schnellsten?",
       ko: "나를 가장 빨리 짜증나게 하는 것은?",
+      ru: "Что раздражает меня быстрее всего?",
+      ja: "一番イラッとしやすいことは？",
     },
     options: {
       tr: ["Geç kalınması", "Yavaş yürüyen insanlar", "Mesajlara geç dönüş", "Yüksek sesle konuşma"],
@@ -155,6 +173,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Les retards", "Les marcheurs lents", "Réponses tardives", "Parler trop fort"],
       de: ["Unpünktlichkeit", "Langsame Geher", "Späte Antworten", "Lautes Reden"],
       ko: ["지각하기", "느리게 걷는 사람", "느린 답장", "시끄럽게 말하기"],
+      ru: ["Опоздания", "Медленно идущие люди", "Долгие ответы", "Громкие разговоры"],
+      ja: ["遅刻されること", "歩くのが遅い人", "返信が遅いこと", "声が大きすぎる人"],
     },
   },
   {
@@ -172,6 +192,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Ma boisson indispensable du matin ?",
       de: "Mein Pflichtgetränk am Morgen?",
       ko: "아침에 무조건 마시는 음료는?",
+      ru: "Мой обязательный утренний напиток?",
+      ja: "朝に欠かせない飲み物は？",
     },
     options: {
       tr: ["Sert Kahve / Espresso", "Sütlü Latte / Cappuccino", "Çay", "Sadece soğuk su"],
@@ -184,6 +206,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Café noir fort", "Latte / Cappuccino", "Thé", "Juste de l'eau fraîche"],
       de: ["Starker Kaffee", "Latte / Cappuccino", "Tee", "Nur kaltes Wasser"],
       ko: ["아메리카노/에스프레소", "라떼/카푸치노", "차(티)", "시원한 물만"],
+      ru: ["Крепкий чёрный кофе", "Латте / Капучино", "Чай", "Просто холодная вода"],
+      ja: ["濃いブラックコーヒー", "ラテ / カプチーノ", "お茶", "冷たい水だけ"],
     },
   },
   // === VERSUS ("This or That", 2 options, 5s) ===
@@ -202,6 +226,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Lève-tôt ou couche-tard ?",
       de: "Frühaufsteher oder Nachteule?",
       ko: "아침형 인간 vs 올빼미형?",
+      ru: "Жаворонок или сова?",
+      ja: "朝型？それとも夜型？",
     },
     options: {
       tr: ["Sabah insanı ☀️", "Gece kuşu 🌙"],
@@ -214,6 +240,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Lève-tôt ☀️", "Couche-tard 🌙"],
       de: ["Frühaufsteher ☀️", "Nachteule 🌙"],
       ko: ["아침형 ☀️", "올빼미형 🌙"],
+      ru: ["Жаворонок ☀️", "Сова 🌙"],
+      ja: ["朝型 ☀️", "夜型 🌙"],
     },
   },
   {
@@ -231,6 +259,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Chats ou chiens ?",
       de: "Katzen oder Hunde?",
       ko: "고양이 vs 강아지?",
+      ru: "Кошки или собаки?",
+      ja: "猫派？犬派？",
     },
     options: {
       tr: ["Kedi 🐱", "Köpek 🐶"],
@@ -243,6 +273,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Chats 🐱", "Chiens 🐶"],
       de: ["Katzen 🐱", "Hunde 🐶"],
       ko: ["고양이 🐱", "강아지 🐶"],
+      ru: ["Кошки 🐱", "Собаки 🐶"],
+      ja: ["猫派 🐱", "犬派 🐶"],
     },
   },
   {
@@ -260,6 +292,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Été ou hiver ?",
       de: "Sommer oder Winter?",
       ko: "여름 vs 겨울?",
+      ru: "Летняя жара или зимний холод?",
+      ja: "夏派？冬派？",
     },
     options: {
       tr: ["Yaz 🏖️", "Kış ❄️"],
@@ -272,6 +306,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Été 🏖️", "Hiver ❄️"],
       de: ["Sommer 🏖️", "Winter ❄️"],
       ko: ["여름 🏖️", "겨울 ❄️"],
+      ru: ["Лето 🏖️", "Зима ❄️"],
+      ja: ["夏 🏖️", "冬 ❄️"],
     },
   },
   {
@@ -289,6 +325,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Vocaux ou messages ?",
       de: "Sprachnachricht oder Text?",
       ko: "음성 메시지 vs 문자?",
+      ru: "Голосовые или текст?",
+      ja: "ボイスメッセージ派？テキスト派？",
     },
     options: {
       tr: ["Sesli mesaj 🎙️", "Yazılı mesaj ⌨️"],
@@ -301,6 +339,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Vocaux 🎙️", "Texte ⌨️"],
       de: ["Sprachnachricht 🎙️", "Text ⌨️"],
       ko: ["음성 🎙️", "문자 ⌨️"],
+      ru: ["Голосовые 🎙️", "Текст ⌨️"],
+      ja: ["ボイス 🎙️", "テキスト ⌨️"],
     },
   },
   {
@@ -318,6 +358,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Sucré ou salé ?",
       de: "Süß oder herzhaft?",
       ko: "단짠 중 단맛 vs 짠맛?",
+      ru: "Сладкое или солёное?",
+      ja: "甘い派？しょっぱい派？",
     },
     options: {
       tr: ["Tatlı 🍰", "Tuzlu 🍟"],
@@ -330,6 +372,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Sucré 🍰", "Salé 🍟"],
       de: ["Süß 🍰", "Herzhaft 🍟"],
       ko: ["단맛 🍰", "짠맛 🍟"],
+      ru: ["Сладкое 🍰", "Солёное 🍟"],
+      ja: ["甘い 🍰", "しょっぱい 🍟"],
     },
   },
   {
@@ -347,6 +391,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Planifié ou spontané ?",
       de: "Geplant oder spontan?",
       ko: "계획형 vs 즉흥형?",
+      ru: "По плану или спонтанно?",
+      ja: "計画派？思いつき派？",
     },
     options: {
       tr: ["Planlı 🗓️", "Spontane ⚡"],
@@ -359,6 +405,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Planifié 🗓️", "Spontané ⚡"],
       de: ["Geplant 🗓️", "Spontan ⚡"],
       ko: ["계획형 🗓️", "즉흥형 ⚡"],
+      ru: ["По плану 🗓️", "Спонтанно ⚡"],
+      ja: ["計画派 🗓️", "思いつき ⚡"],
     },
   },
   {
@@ -376,6 +424,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Cinéma ou série à la maison ?",
       de: "Kino oder Serie daheim?",
       ko: "영화관 vs 집에서 정주행?",
+      ru: "Кинотеатр или сериал дома?",
+      ja: "映画館？おうちでドラマ？",
     },
     options: {
       tr: ["Sinema 🍿", "Evde dizi 🛋️"],
@@ -388,6 +438,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Cinéma 🍿", "À la maison 🛋️"],
       de: ["Kino 🍿", "Daheim 🛋️"],
       ko: ["영화관 🍿", "집에서 🛋️"],
+      ru: ["Кинотеатр 🍿", "Дома 🛋️"],
+      ja: ["映画館 🍿", "おうち 🛋️"],
     },
   },
   {
@@ -405,6 +457,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Playlist chill ou soirée ?",
       de: "Chill-Playlist oder Party?",
       ko: "잔잔한 플리 vs 신나는 파티?",
+      ru: "Чилл-плейлист или вечеринка?",
+      ja: "チル系？パーティー系？",
     },
     options: {
       tr: ["Sakin 🎵", "Parti 🔊"],
@@ -417,6 +471,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Chill 🎵", "Soirée 🔊"],
       de: ["Chill 🎵", "Party 🔊"],
       ko: ["잔잔하게 🎵", "신나게 🔊"],
+      ru: ["Чилл 🎵", "Вечеринка 🔊"],
+      ja: ["チル 🎵", "パーティー 🔊"],
     },
   },
   {
@@ -434,6 +490,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Dépenser ou économiser ?",
       de: "Ausgeben oder sparen?",
       ko: "지금 쓰기 vs 차곡차곡 저축?",
+      ru: "Потратить сейчас или копить?",
+      ja: "今使う派？貯金派？",
     },
     options: {
       tr: ["Hemen harca 🛍️", "Biriktir 🏦"],
@@ -446,6 +504,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Dépenser 🛍️", "Économiser 🏦"],
       de: ["Ausgeben 🛍️", "Sparen 🏦"],
       ko: ["지금 쓰기 🛍️", "저축하기 🏦"],
+      ru: ["Потратить 🛍️", "Копить 🏦"],
+      ja: ["今使う 🛍️", "貯金する 🏦"],
     },
   },
   {
@@ -463,6 +523,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Répondre vite ou plus tard ?",
       de: "Sofort antworten oder später?",
       ko: "칼답장 vs 읽고 나중에 답장?",
+      ru: "Ответить сразу или потом?",
+      ja: "即レス派？あとで返す派？",
     },
     options: {
       tr: ["Anında dönüş ⚡", "Sonra bakarım 😴"],
@@ -475,6 +537,8 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: ["Tout de suite ⚡", "Plus tard 😴"],
       de: ["Sofort ⚡", "Später 😴"],
       ko: ["칼답 ⚡", "나중에 😴"],
+      ru: ["Сразу ⚡", "Потом 😴"],
+      ja: ["即レス ⚡", "あとで 😴"],
     },
   },
   // === OPEN-ENDED (10 questions, owner grades each 0–10) ===
@@ -493,8 +557,10 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Quelle a été ta première impression de moi ?",
       de: "Was war dein erster Eindruck von mir?",
       ko: "나를 처음 봤을 때 첫인상은?",
+      ru: "Каким было твоё первое впечатление обо мне?",
+      ja: "私に初めて会ったときの第一印象は？",
     },
-    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [] },
+    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [], ru: [], ja: [] },
   },
   {
     id: "o_memory",
@@ -511,8 +577,10 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Notre souvenir le plus drôle ou inoubliable ?",
       de: "Unsere lustigste oder unvergesslichste Erinnerung?",
       ko: "우리 함께한 가장 웃기거나 잊지 못할 추억은?",
+      ru: "Наше самое смешное или незабываемое воспоминание?",
+      ja: "一緒に過ごした中で一番笑った・忘れられない思い出は？",
     },
-    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [] },
+    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [], ru: [], ja: [] },
   },
   {
     id: "o_superpower",
@@ -529,8 +597,10 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Quelle est ma plus grande qualité ?",
       de: "Was ist meine absolut beste Eigenschaft?",
       ko: "내 가장 큰 장점은 뭐라고 생각해?",
+      ru: "Какая моя самая лучшая черта?",
+      ja: "私の一番いいところは何だと思う？",
     },
-    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [] },
+    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [], ru: [], ja: [] },
   },
   {
     id: "o_habit",
@@ -547,8 +617,10 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Décris-moi en une seule phrase honnête.",
       de: "Beschreibe mich in einem ehrlichen Satz.",
       ko: "나를 솔직하게 한 문장으로 표현하면?",
+      ru: "Опиши меня одним честным предложением.",
+      ja: "私を正直にひとことで表すと？",
     },
-    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [] },
+    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [], ru: [], ja: [] },
   },
   {
     id: "o_song",
@@ -565,8 +637,10 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Quelle chanson te fait penser à moi ?",
       de: "Welcher Song erinnert dich an mich?",
       ko: "나를 떠올리게 하는 노래는?",
+      ru: "Какая песня напоминает тебе обо мне?",
+      ja: "私を思い出す曲は何ですか？",
     },
-    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [] },
+    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [], ru: [], ja: [] },
   },
   {
     id: "o_food",
@@ -583,8 +657,10 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Où m'emmènerais-tu manger ?",
       de: "Was würdest du mit mir essen gehen?",
       ko: "나한테 밥 사준다면 어디로 데려갈래?",
+      ru: "Куда или что ты бы пригласил меня поесть?",
+      ja: "私にごはんをご馳走するなら何・どこに行く？",
     },
-    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [] },
+    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [], ru: [], ja: [] },
   },
   {
     id: "o_secret",
@@ -601,8 +677,10 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Un truc que tu sais sur moi et pas les autres ?",
       de: "Etwas über mich, das nur du weißt?",
       ko: "다른 사람은 모르고 너만 아는 나의 비밀은?",
+      ru: "Что ты знаешь обо мне, чего не знают другие?",
+      ja: "他の人は知らないけど、あなただけが知っている私のことは？",
     },
-    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [] },
+    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [], ru: [], ja: [] },
   },
   {
     id: "o_trip",
@@ -619,8 +697,10 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Si on partait en voyage sur un coup de tête, où ?",
       de: "Wohin würden wir spontan zusammen reisen?",
       ko: "둘이 즉흥 여행을 떠난다면 어디로?",
+      ru: "Если бы мы спонтанно уехали вдвоём, куда?",
+      ja: "二人で急に旅行に行くとしたらどこに行く？",
     },
-    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [] },
+    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [], ru: [], ja: [] },
   },
   {
     id: "o_movie",
@@ -637,8 +717,10 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Si ma vie était un film, quel genre serait-ce ?",
       de: "Wenn mein Leben ein Film wäre, welches Genre?",
       ko: "내 인생이 영화라면 어떤 장르일까?",
+      ru: "Если бы моя жизнь была фильмом, какой это был бы жанр?",
+      ja: "私の人生が映画だとしたらどんなジャンル？",
     },
-    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [] },
+    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [], ru: [], ja: [] },
   },
   {
     id: "o_advice",
@@ -655,8 +737,10 @@ export const PRESET_QUESTIONS: PresetQuestion[] = [
       fr: "Laisse-moi un mot ou un vœu pour l'année prochaine !",
       de: "Hinterlass mir eine Notiz oder einen Wunsch für nächstes Jahr!",
       ko: "내년의 나에게 한마디 또는 소원을 남겨줘!",
+      ru: "Оставь мне одно пожелание или записку на следующий год!",
+      ja: "来年の私へひとことメッセージか願いを残して！",
     },
-    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [] },
+    options: { tr: [], en: [], zh: [], es: [], hi: [], ar: [], pt: [], fr: [], de: [], ko: [], ru: [], ja: [] },
   },
 ];
 
