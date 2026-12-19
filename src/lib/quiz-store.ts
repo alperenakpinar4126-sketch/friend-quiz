@@ -87,6 +87,35 @@ export interface Attempt {
 
 const QUIZZES_KEY = "quizpop_quizzes_v1";
 const ATTEMPTS_KEY = "quizpop_attempts_v1";
+const PLAYED_KEY = "quizpop_played_v1";
+
+export function isDemoQuiz(quizId: string): boolean {
+  return quizId === "demo" || quizId === "demo-versus" || quizId === "demo-open";
+}
+
+export function getPlayedAttemptId(quizId: string): string | null {
+  if (typeof window === "undefined" || isDemoQuiz(quizId)) return null;
+  try {
+    const raw = window.localStorage.getItem(PLAYED_KEY);
+    if (!raw) return null;
+    const map = JSON.parse(raw) as Record<string, string>;
+    return map[quizId] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function markQuizPlayed(quizId: string, attemptId: string): void {
+  if (typeof window === "undefined" || isDemoQuiz(quizId)) return;
+  try {
+    const raw = window.localStorage.getItem(PLAYED_KEY);
+    const map = raw ? (JSON.parse(raw) as Record<string, string>) : {};
+    map[quizId] = attemptId;
+    window.localStorage.setItem(PLAYED_KEY, JSON.stringify(map));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export const DEMO_QUIZ: Quiz = {
   id: "demo",

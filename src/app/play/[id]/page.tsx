@@ -32,8 +32,11 @@ import {
   decodeQuizPayload,
   getAttempts,
   getBadgeKey,
+  getPlayedAttemptId,
   getQuizById,
   getTimeLimit,
+  isDemoQuiz,
+  markQuizPlayed,
   saveAttempt,
   saveQuiz,
   updateAttemptScores,
@@ -60,10 +63,12 @@ function PlayQuizContent() {
   const [loaded, setLoaded] = useState(false);
 
   const [phase, setPhase] = useState<
-    "join" | "playing" | "submitted" | "owner" | "result"
+    "join" | "playing" | "submitted" | "owner" | "already" | "result"
   >("join");
   const [playerName, setPlayerName] = useState("");
   const [playerAvatar, setPlayerAvatar] = useState(AVATARS[1]);
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [existingAttempt, setExistingAttempt] = useState<Attempt | null>(null);
 
   const [currentIdx, setCurrentIdx] = useState(0);
   const [timeLeft, setTimeLeft] = useState(10);
@@ -106,20 +111,34 @@ function PlayQuizContent() {
       if (!active) return;
       setQuiz(found);
       if (found) {
-        const localAttempts = getAttempts(found.id);
-        setLeaderboard(localAttempts);
+        let combined = getAttempts(found.id);
+        setLeaderboard(combined);
         try {
           const res = await fetch(
-            `/api/attempts?quizId=${encodeURIComponent(found.id)}`
+            `/api/attempts?quizId=${encodeURIComponent(found.id)}`,
+            { cache: "no-store" }
           );
           if (res.ok) {
             const remote = (await res.json()) as Attempt[];
             if (active && remote.length > 0) {
-              setLeaderboard(remote);
+              const merged = new Map<string, Attempt>();
+              for (const item of combined) merged.set(item.id, item);
+              for (const item of remote) merged.set(item.id, item);
+              combined = Array.from(merged.values()).sort(
+                (a, b) => b.score - a.score
+              );
+              setLeaderboard(combined);
             }
           }
         } catch {
           // ignore
+        }
+
+        const playedId = getPlayedAttemptId(found.id);
+        if (active && playedId) {
+          const prevAttempt = combined.find((a) => a.id === playedId) ?? null;
+          setExistingAttempt(prevAttempt);
+          setPhase("already");
         }
       }
       setLoaded(true);
@@ -157,6 +176,15 @@ function PlayQuizContent() {
 
   const startGame = () => {
     if (!quiz) return;
+    const cleanedName = playerName.trim().toLowerCase();
+    if (
+      !isDemoQuiz(quiz.id) &&
+      leaderboard.some((a) => a.playerName.trim().toLowerCase() === cleanedName)
+    ) {
+      setNameError(t.duplicateNameError);
+      return;
+    }
+    setNameError(null);
     setCurrentIdx(0);
     setScore(0);
     setStreak(0);
@@ -203,6 +231,8 @@ function PlayQuizContent() {
         ownerScores: quiz.questions.map(() => 5),
       };
       saveAttempt(attempt);
+      markQuizPlayed(quiz.id, attempt.id);
+      setExistingAttempt(attempt);
       fetch("/api/attempts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -252,6 +282,8 @@ function PlayQuizContent() {
         createdAt: Date.now(),
       };
       saveAttempt(attempt);
+      markQuizPlayed(quiz.id, attempt.id);
+      setExistingAttempt(attempt);
       fetch("/api/attempts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -389,11 +421,19 @@ function PlayQuizContent() {
             <input
               type="text"
               value={playerName}
-              onChange={(e) => setPlayerName(e.target.value)}
+              onChange={(e) => {
+                setPlayerName(e.target.value);
+                if (nameError) setNameError(null);
+              }}
               placeholder={t.enterYourName}
               maxLength={24}
               className="w-full rounded-2xl border border-white/15 bg-black/30 px-4 py-3.5 text-center text-base font-bold text-white placeholder-white/40 outline-none focus:border-fuchsia-400"
             />
+            {nameError && (
+              <p className="text-center text-xs font-bold text-rose-300">
+                {nameError}
+              </p>
+            )}
             <div className="grid grid-cols-6 gap-2 sm:grid-cols-12">
               {AVATARS.map((em) => (
                 <button
@@ -434,6 +474,124 @@ function PlayQuizContent() {
               </span>
             </button>
           )}
+        </motion.div>
+      )}
+
+      {/* ALREADY PLAYED LOCK SCREEN */}
+      {phase === "already" && (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="space-y-6"
+        >
+          <div className="rounded-3xl border border-emerald-400/35 bg-white/[0.06] p-6 text-center backdrop-blur-xl sm:p-8">
+            <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/20 text-3xl">
+              ✅
+            </div>
+            <h2 className="text-2xl font-black text-white sm:text-3xl">
+              {t.alreadyPlayedTitle}
+            </h2>
+            <p className="mt-2 text-sm text-white/75">{t.alreadyPlayedDesc}</p>
+
+            {existingAttempt && (
+              <div className="mt-5 inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-black/30 px-5 py-3 text-sm">
+                <span className="text-2xl">{existingAttempt.playerAvatar}</span>
+                <span className="font-bold text-white">
+                  {existingAttempt.playerName}
+                </span>
+                {quiz.mode === "open" && existingAttempt.status === "pending" ? (
+                  <span className="rounded-full bg-amber-500/25 px-3 py-1 text-xs font-black text-amber-200">
+                    {t.pendingBadge}
+                  </span>
+                ) : (
+                  <span className="rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-black text-cyan-200">
+                    {existingAttempt.score} {t.pointsLabel}
+                  </span>
+                )}
+              </div>
+            )}
+
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/create"
+                className={`flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r ${theme.gradient} py-3.5 text-sm font-extrabold text-white`}
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>{t.challengeBack}</span>
+              </Link>
+              {quiz.mode === "open" && (
+                <button
+                  type="button"
+                  onClick={openOwnerPanel}
+                  className="flex items-center justify-center gap-2 rounded-full border border-cyan-400/35 bg-cyan-500/15 px-5 py-3.5 text-sm font-bold text-cyan-200"
+                >
+                  <ClipboardCheck className="h-4 w-4" />
+                  <span>{t.ownerPanelBtn}</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          <ViralUnlockBar attempts={leaderboard} target={6} />
+
+          <div className="rounded-3xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur-xl">
+            <h3 className="mb-4 flex items-center gap-2 text-lg font-black text-white">
+              <Trophy className="h-5 w-5 text-amber-400" />
+              <span>{t.leaderboard}</span>
+            </h3>
+            <div className="space-y-2">
+              {Array.from({ length: Math.max(6, Math.min(8, leaderboard.length)) }).map(
+                (_, idx) => {
+                  const entry = leaderboard[idx];
+                  const medal =
+                    idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : idx + 1;
+                  if (!entry) {
+                    return (
+                      <div
+                        key={`lk-empty-${idx}`}
+                        className="flex items-center justify-between rounded-2xl border border-dashed border-white/10 bg-black/15 px-4 py-3 text-white/40"
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className="w-6 text-center text-sm font-black">
+                            {medal}
+                          </span>
+                          <Lock className="h-4 w-4" />
+                          <span className="text-xs font-semibold">
+                            {t.emptySlotLabel}
+                          </span>
+                        </div>
+                        <span className="text-xs font-bold">—</span>
+                      </div>
+                    );
+                  }
+                  return (
+                    <div
+                      key={entry.id}
+                      className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/25 px-4 py-3"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="w-6 text-center text-sm font-black text-white/60">
+                          {medal}
+                        </span>
+                        <span className="text-xl">{entry.playerAvatar}</span>
+                        <span className="font-bold text-white">
+                          {entry.playerName}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-3 text-sm">
+                        <span className="text-xs font-semibold text-white/60">
+                          {entry.correctCount}/{entry.totalQuestions}
+                        </span>
+                        <span className="font-black text-cyan-300">
+                          {entry.score}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                }
+              )}
+            </div>
+          </div>
         </motion.div>
       )}
 
@@ -804,14 +962,16 @@ function PlayQuizContent() {
               <Sparkles className="h-4 w-4" />
               <span>{t.challengeBack}</span>
             </Link>
-            <button
-              type="button"
-              onClick={startGame}
-              className="flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/20"
-            >
-              <RotateCcw className="h-4 w-4" />
-              <span>{t.playAgain}</span>
-            </button>
+            {isDemoQuiz(quiz.id) && (
+              <button
+                type="button"
+                onClick={startGame}
+                className="flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/20"
+              >
+                <RotateCcw className="h-4 w-4" />
+                <span>{t.playAgain}</span>
+              </button>
+            )}
           </div>
 
           {/* 6-Friend Viral Unlock Bar */}
