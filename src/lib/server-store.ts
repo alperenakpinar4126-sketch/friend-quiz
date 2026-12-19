@@ -93,11 +93,15 @@ export async function dbSaveQuiz(quiz: Quiz): Promise<Quiz> {
       questions: quiz.questions,
       created_at: quiz.createdAt,
     };
-    await fetch(`${sb.url}/rest/v1/quizzes`, {
+    const res = await fetch(`${sb.url}/rest/v1/quizzes`, {
       method: "POST",
       headers: supabaseHeaders(sb.key),
       body: JSON.stringify(row),
     });
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`Supabase insert quizzes failed (${res.status}): ${text}`);
+    }
     return quiz;
   }
 
@@ -181,11 +185,15 @@ export async function dbUpsertAttempt(attempt: Attempt): Promise<Attempt> {
       owner_scores: attempt.ownerScores,
       created_at: attempt.createdAt,
     };
-    await fetch(`${sb.url}/rest/v1/attempts`, {
+    const res = await fetch(`${sb.url}/rest/v1/attempts`, {
       method: "POST",
       headers: supabaseHeaders(sb.key),
       body: JSON.stringify(row),
     });
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`Supabase insert attempts failed (${res.status}): ${text}`);
+    }
     return attempt;
   }
 
