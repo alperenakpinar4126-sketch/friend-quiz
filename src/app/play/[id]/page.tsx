@@ -164,7 +164,7 @@ function PlayQuizContent() {
           // ignore
         }
 
-        if (active && openOwnerOnLoad && found.mode === "open" && canActAsOwner) {
+        if (active && openOwnerOnLoad && canActAsOwner) {
           setPhase("owner");
           if (combined.length > 0) {
             setGradingId(combined[0].id);
@@ -343,6 +343,7 @@ function PlayQuizContent() {
         correctCount,
         totalQuestions: quiz.questions.length,
         bestStreak: finalBestStreak,
+        chosenIndices: nextAnswers.map((a) => a.chosenIndex),
         createdAt: Date.now(),
       };
       saveAttempt(attempt);
@@ -526,7 +527,7 @@ function PlayQuizContent() {
             <span>{t.startGame}</span>
           </button>
 
-          {quiz.mode === "open" && isOwner && (
+          {isOwner && (
             <button
               type="button"
               onClick={openOwnerPanel}
@@ -534,7 +535,8 @@ function PlayQuizContent() {
             >
               <ClipboardCheck className="h-4 w-4" />
               <span>
-                {t.ownerPanelBtn} ({leaderboard.length})
+                {quiz.mode === "open" ? t.ownerPanelBtn : t.answerReview} (
+                {leaderboard.length})
               </span>
             </button>
           )}
@@ -587,14 +589,16 @@ function PlayQuizContent() {
                 <Sparkles className="h-4 w-4" />
                 <span>{t.challengeBack}</span>
               </Link>
-              {quiz.mode === "open" && isOwner && (
+              {isOwner && (
                 <button
                   type="button"
                   onClick={openOwnerPanel}
                   className="flex items-center justify-center gap-2 rounded-full border border-cyan-400/35 bg-cyan-500/15 px-5 py-3.5 text-sm font-bold text-cyan-200"
                 >
                   <ClipboardCheck className="h-4 w-4" />
-                  <span>{t.ownerPanelBtn}</span>
+                  <span>
+                    {quiz.mode === "open" ? t.ownerPanelBtn : t.answerReview}
+                  </span>
                 </button>
               )}
             </div>
@@ -899,7 +903,7 @@ function PlayQuizContent() {
         </motion.div>
       )}
 
-      {/* OWNER GRADING PANEL (0–10 per question) */}
+      {/* OWNER PANEL (0–10 grading for Open-Ended, selected option viewer for Classic/Versus) */}
       {phase === "owner" && (
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -910,9 +914,11 @@ function PlayQuizContent() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-2xl font-black text-white">
-                  {t.ownerPanelTitle}
+                  {quiz.mode === "open" ? t.ownerPanelTitle : t.answerReview}
                 </h2>
-                <p className="mt-1 text-sm text-white/70">{t.ownerPanelDesc}</p>
+                <p className="mt-1 text-sm text-white/70">
+                  {quiz.mode === "open" ? t.ownerPanelDesc : t.participantsTitle}
+                </p>
               </div>
               <button
                 type="button"
@@ -952,14 +958,16 @@ function PlayQuizContent() {
                       <span>{entry.playerName}</span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[10px] font-black ${
-                          entry.status === "graded"
+                          quiz.mode !== "open" || entry.status === "graded"
                             ? "bg-emerald-500/25 text-emerald-300"
                             : "bg-amber-500/25 text-amber-200"
                         }`}
                       >
-                        {entry.status === "graded"
-                          ? `${entry.score}/${quiz.questions.length * 10}`
-                          : t.pendingBadge}
+                        {quiz.mode === "open"
+                          ? entry.status === "graded"
+                            ? `${entry.score}/${quiz.questions.length * 10}`
+                            : t.pendingBadge
+                          : `${entry.correctCount}/${entry.totalQuestions} • ${entry.score}`}
                       </span>
                     </button>
                   ))}
@@ -968,6 +976,56 @@ function PlayQuizContent() {
                 {(() => {
                   const active = leaderboard.find((a) => a.id === gradingId);
                   if (!active) return null;
+
+                  // Read-only owner answer view for Classic / Versus
+                  if (quiz.mode !== "open") {
+                    return (
+                      <div className="mt-6 space-y-3">
+                        {quiz.questions.map((q, idx) => {
+                          const opts = resolveQuestionOptions(q, locale);
+                          const chosenIdx = active.chosenIndices?.[idx];
+                          const hasChoice =
+                            typeof chosenIdx === "number" &&
+                            chosenIdx >= 0 &&
+                            chosenIdx < opts.length;
+                          const isCorrect =
+                            hasChoice && chosenIdx === q.correctIndex;
+                          return (
+                            <div
+                              key={q.id}
+                              className={`rounded-2xl border p-4 ${
+                                isCorrect
+                                  ? "border-emerald-400/35 bg-emerald-500/[0.07]"
+                                  : "border-rose-400/35 bg-rose-500/[0.07]"
+                              }`}
+                            >
+                              <div className="text-xs font-bold text-white/65">
+                                {t.questionOf} {idx + 1} · {resolveQuestionEmoji(q)}{" "}
+                                {resolveQuestionText(q, locale)}
+                              </div>
+                              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+                                <span
+                                  className={`font-bold ${
+                                    isCorrect ? "text-emerald-200" : "text-rose-200"
+                                  }`}
+                                >
+                                  {hasChoice
+                                    ? `${isCorrect ? "✓" : "✕"} ${opts[chosenIdx]}`
+                                    : `⏰ ${t.timeUp}`}
+                                </span>
+                                {!isCorrect && (
+                                  <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-200">
+                                    ✓ {opts[q.correctIndex]}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  }
+
                   const total = gradingScores.reduce((sum, n) => sum + n, 0);
                   return (
                     <div className="mt-6 space-y-4">

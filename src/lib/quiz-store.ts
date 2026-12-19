@@ -84,6 +84,7 @@ export interface Attempt {
   status?: "pending" | "graded";
   openAnswers?: string[];
   ownerScores?: number[];
+  chosenIndices?: (number | null)[];
 }
 
 const QUIZZES_KEY = "quizpop_quizzes_v1";

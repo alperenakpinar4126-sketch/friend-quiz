@@ -161,6 +161,15 @@ export async function dbGetAttempts(quizId: string): Promise<Attempt[]> {
       status: r.status,
       openAnswers: r.open_answers,
       ownerScores: r.owner_scores,
+      chosenIndices: Array.isArray(r.open_answers)
+        ? r.open_answers.map((v) =>
+            typeof v === "string" && v.startsWith("idx:")
+              ? v === "idx:null"
+                ? null
+                : Number(v.slice(4))
+              : null
+          )
+        : undefined,
       createdAt: Number(r.created_at),
     }));
   }
@@ -184,7 +193,13 @@ export async function dbUpsertAttempt(attempt: Attempt): Promise<Attempt> {
       total_questions: attempt.totalQuestions,
       best_streak: attempt.bestStreak,
       status: attempt.status ?? "graded",
-      open_answers: attempt.openAnswers,
+      open_answers:
+        attempt.openAnswers ??
+        (attempt.chosenIndices
+          ? attempt.chosenIndices.map((idx) =>
+              idx === null ? "idx:null" : `idx:${idx}`
+            )
+          : undefined),
       owner_scores: attempt.ownerScores,
       created_at: attempt.createdAt,
     };

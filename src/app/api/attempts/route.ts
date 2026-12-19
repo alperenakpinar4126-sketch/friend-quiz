@@ -10,9 +10,15 @@ function sanitizeAttempt(
   const canSeePrivate =
     isOwner || (viewerAttemptId !== null && attempt.id === viewerAttemptId);
   if (canSeePrivate) return attempt;
-  const { openAnswers: _a, ownerScores: _b, ...publicPart } = attempt;
+  const {
+    openAnswers: _a,
+    ownerScores: _b,
+    chosenIndices: _c,
+    ...publicPart
+  } = attempt;
   void _a;
   void _b;
+  void _c;
   return publicPart;
 }
 
@@ -33,6 +39,8 @@ export async function GET(request: Request) {
 
   const isOwner =
     quizId === "demo-open" ||
+    quizId === "demo" ||
+    quizId === "demo-versus" ||
     Boolean(ownerToken && quiz?.ownerToken && ownerToken === quiz.ownerToken);
 
   const safe = attempts.map((a) => sanitizeAttempt(a, isOwner, viewerAttemptId));

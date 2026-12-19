@@ -259,17 +259,13 @@ export default function DashboardPage() {
                     <span>WhatsApp</span>
                   </a>
                   <Link
-                    href={
-                      quiz.mode === "open"
-                        ? `/play/${quiz.id}?owner=1${
-                            getOwnerToken(quiz.id) ?? quiz.ownerToken
-                              ? `&key=${encodeURIComponent(
-                                  getOwnerToken(quiz.id) ?? quiz.ownerToken ?? ""
-                                )}`
-                              : ""
-                          }`
-                        : `/play/${quiz.id}`
-                    }
+                    href={`/play/${quiz.id}?owner=1${
+                      getOwnerToken(quiz.id) ?? quiz.ownerToken
+                        ? `&key=${encodeURIComponent(
+                            getOwnerToken(quiz.id) ?? quiz.ownerToken ?? ""
+                          )}`
+                        : ""
+                    }`}
                     className={`inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r ${theme.gradient} px-4 py-2 text-xs font-extrabold text-white`}
                   >
                     {quiz.mode === "open" ? (
@@ -280,7 +276,7 @@ export default function DashboardPage() {
                     <span>
                       {quiz.mode === "open"
                         ? t.openGradeAction
-                        : t.openQuizAction}
+                        : t.answerReview}
                     </span>
                   </Link>
                 </div>
