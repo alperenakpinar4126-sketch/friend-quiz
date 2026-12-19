@@ -215,7 +215,7 @@ export default async function QuizOpengraphImage({
               color: "rgba(255,255,255,0.85)",
             }}
           >
-            İlk 6 kişiye katıl • Gizli istatistikleri aç!
+            Arkadaşlarınla bağın ne kadar güçlü öğren!
           </div>
           <div
             style={{

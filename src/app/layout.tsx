@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://friend-quiz-gamma.vercel.app"),
   title: "QuizPop — Arkadaşların Seni Gerçekten Tanıyor mu?",
   description:
-    "30 saniyede 10 dilli testini kur, WhatsApp veya Story'de paylaş. Süreye karşı yarış, x3 kombo yap ve ilk 6 arkadaşını topla!",
+    "30 saniyede 10 dilli testini kur, WhatsApp veya Story'de paylaş. Arkadaşlarınla bağın ne kadar güçlü öğren!",
   openGraph: {
     title: "QuizPop — Arkadaşların Seni Gerçekten Tanıyor mu?",
     description:
-      "30 saniyede testini kur, WhatsApp'ta paylaş ve ilk 6 arkadaşını topla! Klasik, Bu mu O mu & Açık Uçlu (0–10 puanlama).",
+      "30 saniyede testini kur, WhatsApp'ta paylaş. Arkadaşlarınla bağın ne kadar güçlü öğren! Klasik, Bu mu O mu & Açık Uçlu (0–10 puanlama).",
     type: "website",
     siteName: "QuizPop",
     locale: "tr_TR",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "QuizPop — Arkadaşların Seni Gerçekten Tanıyor mu?",
     description:
-      "30 saniyede testini kur, WhatsApp'ta paylaş ve ilk 6 arkadaşını topla!",
+      "30 saniyede testini kur, WhatsApp'ta paylaş. Arkadaşlarınla bağın ne kadar güçlü öğren!",
   },
 };
 

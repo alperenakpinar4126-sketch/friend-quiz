@@ -54,7 +54,7 @@ export async function generateMetadata({
       siteName: "QuizPop",
       images: [
         {
-          url: `/play/${id}/opengraph-image`,
+          url: "/opengraph-image",
           width: 1200,
           height: 630,
           alt: title,
@@ -66,7 +66,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [`/play/${id}/opengraph-image`],
+      images: ["/opengraph-image"],
     },
   };
 }
