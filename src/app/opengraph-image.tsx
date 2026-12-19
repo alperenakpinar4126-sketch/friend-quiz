@@ -106,7 +106,7 @@ export default function OpengraphImage() {
                 fontWeight: 600,
               }}
             >
-              10 Soru • Süre • Kombo x3 • Liderlik Tablosu
+              10 Soru • Kombo x3 • Liderlik Tablosu
             </div>
           </div>
 

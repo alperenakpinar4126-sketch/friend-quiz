@@ -71,8 +71,8 @@ export default async function QuizOpengraphImage({
     quiz?.mode === "open"
       ? "Açık Uçlu (10 Üzerinden)"
       : quiz?.mode === "versus"
-        ? "Bu mu, O mu? (5 sn)"
-        : "Klasik Kapışma (10 sn)";
+        ? "Bu mu, O mu?"
+        : "Klasik Kapışma";
   const initial = creator.trim().charAt(0).toUpperCase() || "Q";
 
   return new ImageResponse(

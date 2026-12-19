@@ -38,8 +38,8 @@ export async function generateMetadata({
     quiz.mode === "open"
       ? "Açık Uçlu (10 Üzerinden)"
       : quiz.mode === "versus"
-        ? "Bu mu, O mu? (5 sn)"
-        : "Klasik Kapışma (10 sn)";
+        ? "Bu mu, O mu?"
+        : "Klasik Kapışma";
 
   const title = `${quiz.creatorName}: Beni herkesten daha iyi tanıyor musun?`;
   const description = `${quiz.questions.length} soru • ${modeLabel} • Bakalım ${quiz.creatorName} seni ne kadar tanıyor? Hemen çöz ve liderlik tablosuna gir!`;

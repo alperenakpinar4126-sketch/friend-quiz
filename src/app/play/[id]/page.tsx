@@ -10,7 +10,6 @@ import {
   Play,
   RotateCcw,
   Sparkles,
-  Timer,
   Trophy,
   Check,
   X,
@@ -37,7 +36,6 @@ import {
   getOwnerToken,
   getPlayedAttemptId,
   getQuizById,
-  getTimeLimit,
   isDemoQuiz,
   markQuizPlayed,
   saveAttempt,
@@ -79,7 +77,6 @@ function PlayQuizContent() {
   const [existingAttempt, setExistingAttempt] = useState<Attempt | null>(null);
 
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(10);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [timedOut, setTimedOut] = useState(false);
 
@@ -189,30 +186,8 @@ function PlayQuizContent() {
     };
   }, [id, encoded, openOwnerOnLoad, ownerKeyParam]);
 
-  const timeLimit = quiz ? getTimeLimit(quiz.mode) : 10;
   const currentQuestion = quiz ? quiz.questions[currentIdx] : null;
   const answered = selectedOption !== null || timedOut;
-
-  // Countdown timer (only for timed modes)
-  useEffect(() => {
-    if (
-      phase !== "playing" ||
-      !quiz ||
-      quiz.mode === "open" ||
-      !currentQuestion ||
-      answered
-    )
-      return;
-    if (timeLeft <= 0) {
-      handleTimeout();
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      setTimeLeft((prev) => Math.max(0, Number((prev - 0.1).toFixed(1))));
-    }, 100);
-    return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, quiz, timeLeft, answered, currentIdx]);
 
   const startGame = () => {
     if (!quiz) return;
@@ -234,7 +209,6 @@ function PlayQuizContent() {
     setOpenDrafts(quiz.questions.map(() => ""));
     setSelectedOption(null);
     setTimedOut(false);
-    setTimeLeft(getTimeLimit(quiz.mode));
     setPhase("playing");
   };
 
@@ -368,23 +342,6 @@ function PlayQuizContent() {
     setCurrentIdx((prev) => prev + 1);
     setSelectedOption(null);
     setTimedOut(false);
-    setTimeLeft(getTimeLimit(quiz.mode));
-  };
-
-  const handleTimeout = () => {
-    if (!currentQuestion || answered) return;
-    setTimedOut(true);
-    setStreak(0);
-    const rec: AnswerRecord = {
-      questionId: currentQuestion.id,
-      chosenIndex: null,
-      correctIndex: currentQuestion.correctIndex,
-      isCorrect: false,
-      earned: 0,
-    };
-    const nextAnswers = [...answers, rec];
-    setAnswers(nextAnswers);
-    window.setTimeout(() => advance(nextAnswers, score, bestStreak), 950);
   };
 
   const handleAnswer = (optionIndex: number) => {
@@ -394,8 +351,7 @@ function PlayQuizContent() {
     const newStreak = isCorrect ? streak + 1 : 0;
     const newBest = Math.max(bestStreak, newStreak);
     const multiplier = Math.min(3, Math.max(1, newStreak));
-    const speedBonus = Math.round((timeLeft / timeLimit) * 80);
-    const earned = isCorrect ? (100 + speedBonus) * multiplier : 0;
+    const earned = isCorrect ? 100 * multiplier : 0;
     const newScore = score + earned;
 
     setStreak(newStreak);
@@ -447,7 +403,9 @@ function PlayQuizContent() {
   }
 
   const theme = THEMES[quiz.theme];
-  const progressPct = Math.max(0, (timeLeft / timeLimit) * 100);
+  const progressPct = quiz
+    ? Math.min(100, Math.round(((currentIdx + 1) / quiz.questions.length) * 100))
+    : 0;
   const multiplier = Math.min(3, Math.max(1, streak));
 
   return (
@@ -475,9 +433,12 @@ function PlayQuizContent() {
               <span className="rounded-full bg-white/10 px-3 py-1">
                 {quiz.questions.length} {t.questionsCount}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1">
-                <Timer className="h-3.5 w-3.5" />
-                {quiz.mode === "open" ? t.openMeta : `${timeLimit}s`}
+              <span className="rounded-full bg-white/10 px-3 py-1">
+                {quiz.mode === "open"
+                  ? t.openMeta
+                  : quiz.mode === "versus"
+                    ? t.versusMeta
+                    : t.classicMeta}
               </span>
             </div>
           </div>
@@ -1106,14 +1067,10 @@ function PlayQuizContent() {
             </div>
           </div>
 
-          {/* Timer bar */}
+          {/* Question progress bar */}
           <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/10">
             <div
-              className={`h-full transition-all duration-100 ${
-                progressPct > 40
-                  ? `bg-gradient-to-r ${theme.gradient}`
-                  : "bg-rose-500"
-              }`}
+              className={`h-full bg-gradient-to-r ${theme.gradient} transition-all duration-300`}
               style={{ width: `${progressPct}%` }}
             />
           </div>

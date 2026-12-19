@@ -396,8 +396,7 @@ export function getBadgeKey(correctCount: number, totalQuestions: number): Badge
   return "stranger";
 }
 
-export function getTimeLimit(mode: GameMode): number {
-  if (mode === "versus") return 5;
-  if (mode === "open") return 0;
-  return 10;
+export function getTimeLimit(_mode: GameMode): number {
+  void _mode;
+  return 0;
 }

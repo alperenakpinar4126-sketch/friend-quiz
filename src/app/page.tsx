@@ -10,7 +10,6 @@ import {
   Play,
   Plus,
   Sparkles,
-  Timer,
   Zap,
 } from "lucide-react";
 import { useLocale } from "@/components/LocaleProvider";
@@ -116,7 +115,7 @@ export default function HomePage() {
                 🏆
               </div>
               <span className="inline-flex items-center gap-1 rounded-full bg-fuchsia-500/20 px-3 py-1 text-xs font-bold text-fuchsia-200">
-                <Timer className="h-3.5 w-3.5" />
+                <Sparkles className="h-3.5 w-3.5" />
                 {t.classicMeta}
               </span>
             </div>
