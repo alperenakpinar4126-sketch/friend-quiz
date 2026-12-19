@@ -68,6 +68,7 @@ export interface Quiz {
   theme: ThemeId;
   questions: QuizQuestion[];
   createdAt: number;
+  ownerToken?: string;
 }
 
 export interface Attempt {
@@ -88,6 +89,44 @@ export interface Attempt {
 const QUIZZES_KEY = "quizpop_quizzes_v1";
 const ATTEMPTS_KEY = "quizpop_attempts_v1";
 const PLAYED_KEY = "quizpop_played_v1";
+const OWNER_TOKENS_KEY = "quizpop_owner_tokens_v1";
+
+export function generateOwnerToken(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID().replace(/-/g, "");
+  }
+  const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  let out = "";
+  for (let i = 0; i < 24; i++) {
+    out += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return out;
+}
+
+export function getOwnerToken(quizId: string): string | null {
+  if (typeof window === "undefined") return null;
+  if (quizId === "demo-open") return "demo-owner";
+  try {
+    const raw = window.localStorage.getItem(OWNER_TOKENS_KEY);
+    if (!raw) return null;
+    const map = JSON.parse(raw) as Record<string, string>;
+    return map[quizId] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveOwnerToken(quizId: string, token: string): void {
+  if (typeof window === "undefined" || !token) return;
+  try {
+    const raw = window.localStorage.getItem(OWNER_TOKENS_KEY);
+    const map = raw ? (JSON.parse(raw) as Record<string, string>) : {};
+    map[quizId] = token;
+    window.localStorage.setItem(OWNER_TOKENS_KEY, JSON.stringify(map));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export function isDemoQuiz(quizId: string): boolean {
   return quizId === "demo" || quizId === "demo-versus" || quizId === "demo-open";

@@ -7,6 +7,7 @@ create table if not exists public.quizzes (
   mode text not null,
   theme text not null,
   questions jsonb not null,
+  owner_token text,
   created_at bigint not null
 );
 

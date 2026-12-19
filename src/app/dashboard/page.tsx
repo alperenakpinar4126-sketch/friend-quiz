@@ -17,6 +17,7 @@ import { useLocale } from "@/components/LocaleProvider";
 import { AdSlot } from "@/components/AdSlot";
 import {
   getAttempts,
+  getOwnerToken,
   getSavedQuizzes,
   THEMES,
   type Attempt,
@@ -41,10 +42,12 @@ export default function DashboardPage() {
         const local = getAttempts(quiz.id);
         map[quiz.id] = local;
         try {
-          const res = await fetch(
-            `/api/attempts?quizId=${encodeURIComponent(quiz.id)}`,
-            { cache: "no-store" }
-          );
+          const token = getOwnerToken(quiz.id) ?? quiz.ownerToken ?? "";
+          const qs = new URLSearchParams({ quizId: quiz.id });
+          if (token) qs.set("ownerToken", token);
+          const res = await fetch(`/api/attempts?${qs.toString()}`, {
+            cache: "no-store",
+          });
           if (res.ok) {
             const remote = (await res.json()) as Attempt[];
             const merged = new Map<string, Attempt>();
@@ -256,7 +259,17 @@ export default function DashboardPage() {
                     <span>WhatsApp</span>
                   </a>
                   <Link
-                    href={quiz.mode === "open" ? `/play/${quiz.id}?owner=1` : `/play/${quiz.id}`}
+                    href={
+                      quiz.mode === "open"
+                        ? `/play/${quiz.id}?owner=1${
+                            getOwnerToken(quiz.id) ?? quiz.ownerToken
+                              ? `&key=${encodeURIComponent(
+                                  getOwnerToken(quiz.id) ?? quiz.ownerToken ?? ""
+                                )}`
+                              : ""
+                          }`
+                        : `/play/${quiz.id}`
+                    }
                     className={`inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r ${theme.gradient} px-4 py-2 text-xs font-extrabold text-white`}
                   >
                     {quiz.mode === "open" ? (

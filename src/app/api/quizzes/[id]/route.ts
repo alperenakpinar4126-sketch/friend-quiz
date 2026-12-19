@@ -13,5 +13,8 @@ export async function GET(
   if (!quiz) {
     return NextResponse.json({ error: "Quiz not found" }, { status: 404 });
   }
-  return NextResponse.json(quiz);
+  // Never expose ownerToken to callers
+  const { ownerToken: _hidden, ...publicQuiz } = quiz;
+  void _hidden;
+  return NextResponse.json(publicQuiz);
 }

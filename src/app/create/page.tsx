@@ -21,7 +21,9 @@ import { PRESET_QUESTIONS, type GameMode } from "@/data/presets";
 import {
   AVATARS,
   THEMES,
+  generateOwnerToken,
   generateQuizId,
+  saveOwnerToken,
   saveQuiz,
   type Quiz,
   type QuizQuestion,
@@ -126,15 +128,19 @@ function CreateQuizContent() {
       })),
       ...customQuestions,
     ];
+    const quizId = generateQuizId();
+    const ownerToken = generateOwnerToken();
     const quiz: Quiz = {
-      id: generateQuizId(),
+      id: quizId,
       creatorName: name.trim() || "Player",
       creatorAvatar: avatar,
       mode,
       theme,
       questions,
+      ownerToken,
       createdAt: Date.now(),
     };
+    saveOwnerToken(quiz.id, ownerToken);
     saveQuiz(quiz);
     try {
       await fetch("/api/quizzes", {

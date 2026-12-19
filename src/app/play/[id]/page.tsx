@@ -34,12 +34,14 @@ import {
   decodeQuizPayload,
   getAttempts,
   getBadgeKey,
+  getOwnerToken,
   getPlayedAttemptId,
   getQuizById,
   getTimeLimit,
   isDemoQuiz,
   markQuizPlayed,
   saveAttempt,
+  saveOwnerToken,
   saveQuiz,
   updateAttemptScores,
   type Attempt,
@@ -61,6 +63,9 @@ function PlayQuizContent() {
   const searchParams = useSearchParams();
   const encoded = searchParams.get("d");
   const openOwnerOnLoad = searchParams.get("owner") === "1";
+  const ownerKeyParam = searchParams.get("key");
+  const [ownerToken, setOwnerToken] = useState<string | null>(null);
+  const isOwner = Boolean(id === "demo-open" || ownerToken);
 
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -115,31 +120,51 @@ function PlayQuizContent() {
       if (!active) return;
       setQuiz(found);
       if (found) {
+        if (ownerKeyParam) {
+          saveOwnerToken(found.id, ownerKeyParam);
+        }
+        const resolvedOwnerToken =
+          ownerKeyParam || getOwnerToken(found.id) || found.ownerToken || null;
+        if (active) setOwnerToken(resolvedOwnerToken);
+        const canActAsOwner =
+          found.id === "demo-open" || Boolean(resolvedOwnerToken);
+        const playedId = getPlayedAttemptId(found.id);
+
         let combined = getAttempts(found.id);
         setLeaderboard(combined);
         try {
-          const res = await fetch(
-            `/api/attempts?quizId=${encodeURIComponent(found.id)}`,
-            { cache: "no-store" }
-          );
+          const qs = new URLSearchParams({ quizId: found.id });
+          if (resolvedOwnerToken) {
+            qs.set("ownerToken", resolvedOwnerToken);
+          } else if (playedId) {
+            qs.set("attemptId", playedId);
+          }
+          const res = await fetch(`/api/attempts?${qs.toString()}`, {
+            cache: "no-store",
+          });
           if (res.ok) {
             const remote = (await res.json()) as Attempt[];
-            if (active && remote.length > 0) {
-              const merged = new Map<string, Attempt>();
-              for (const item of combined) merged.set(item.id, item);
-              for (const item of remote) merged.set(item.id, item);
-              combined = Array.from(merged.values()).sort(
-                (a, b) => b.score - a.score
-              );
-              setLeaderboard(combined);
+            if (active) {
+              if (found.id === "demo-open" && remote.length === 0) {
+                setLeaderboard(combined);
+              } else {
+                const merged = new Map<string, Attempt>();
+                if (canActAsOwner) {
+                  for (const item of combined) merged.set(item.id, item);
+                }
+                for (const item of remote) merged.set(item.id, item);
+                combined = Array.from(merged.values()).sort(
+                  (a, b) => b.score - a.score
+                );
+                setLeaderboard(combined);
+              }
             }
           }
         } catch {
           // ignore
         }
 
-        const playedId = getPlayedAttemptId(found.id);
-        if (active && openOwnerOnLoad && found.mode === "open") {
+        if (active && openOwnerOnLoad && found.mode === "open" && canActAsOwner) {
           setPhase("owner");
           if (combined.length > 0) {
             setGradingId(combined[0].id);
@@ -162,7 +187,7 @@ function PlayQuizContent() {
     return () => {
       active = false;
     };
-  }, [id, encoded, openOwnerOnLoad]);
+  }, [id, encoded, openOwnerOnLoad, ownerKeyParam]);
 
   const timeLimit = quiz ? getTimeLimit(quiz.mode) : 10;
   const currentQuestion = quiz ? quiz.questions[currentIdx] : null;
@@ -215,12 +240,15 @@ function PlayQuizContent() {
 
   const openOwnerPanel = async () => {
     if (!quiz) return;
+    const token = ownerToken || getOwnerToken(quiz.id) || quiz.ownerToken || null;
+    if (quiz.id !== "demo-open" && !token) return;
     let combined = getAttempts(quiz.id);
     try {
-      const res = await fetch(
-        `/api/attempts?quizId=${encodeURIComponent(quiz.id)}`,
-        { cache: "no-store" }
-      );
+      const qs = new URLSearchParams({ quizId: quiz.id });
+      if (token) qs.set("ownerToken", token);
+      const res = await fetch(`/api/attempts?${qs.toString()}`, {
+        cache: "no-store",
+      });
       if (res.ok) {
         const remote = (await res.json()) as Attempt[];
         const merged = new Map<string, Attempt>();
@@ -282,13 +310,15 @@ function PlayQuizContent() {
 
   const handleSaveGrade = () => {
     if (!quiz) return;
+    const token = ownerToken || getOwnerToken(quiz.id) || quiz.ownerToken || null;
+    if (quiz.id !== "demo-open" && !token) return;
     const target = leaderboard.find((a) => a.id === gradingId);
     if (!target) return;
     const updated = updateAttemptScores(target, gradingScores);
     fetch("/api/attempts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(updated),
+      body: JSON.stringify({ ...updated, ownerToken: token }),
     }).catch(() => {});
     setLeaderboard((prev) =>
       prev
@@ -496,7 +526,7 @@ function PlayQuizContent() {
             <span>{t.startGame}</span>
           </button>
 
-          {quiz.mode === "open" && (
+          {quiz.mode === "open" && isOwner && (
             <button
               type="button"
               onClick={openOwnerPanel}
@@ -557,7 +587,7 @@ function PlayQuizContent() {
                 <Sparkles className="h-4 w-4" />
                 <span>{t.challengeBack}</span>
               </Link>
-              {quiz.mode === "open" && (
+              {quiz.mode === "open" && isOwner && (
                 <button
                   type="button"
                   onClick={openOwnerPanel}
@@ -783,14 +813,16 @@ function PlayQuizContent() {
               <p className="mt-2 text-sm text-white/75">{t.openSubmittedDesc}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <button
-                type="button"
-                onClick={openOwnerPanel}
-                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-cyan-500 py-3.5 text-sm font-extrabold text-slate-950 transition hover:bg-cyan-400"
-              >
-                <ClipboardCheck className="h-4 w-4" />
-                <span>{t.ownerPanelBtn}</span>
-              </button>
+              {isOwner && (
+                <button
+                  type="button"
+                  onClick={openOwnerPanel}
+                  className="flex flex-1 items-center justify-center gap-2 rounded-full bg-cyan-500 py-3.5 text-sm font-extrabold text-slate-950 transition hover:bg-cyan-400"
+                >
+                  <ClipboardCheck className="h-4 w-4" />
+                  <span>{t.ownerPanelBtn}</span>
+                </button>
+              )}
               <Link
                 href="/create?mode=open"
                 className={`flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r ${theme.gradient} py-3.5 text-sm font-extrabold text-white`}

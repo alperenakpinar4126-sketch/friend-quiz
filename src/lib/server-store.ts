@@ -63,6 +63,7 @@ interface QuizRow {
   mode: Quiz["mode"];
   theme: Quiz["theme"];
   questions: Quiz["questions"];
+  owner_token?: string | null;
   created_at: number;
 }
 
@@ -91,6 +92,7 @@ export async function dbSaveQuiz(quiz: Quiz): Promise<Quiz> {
       mode: quiz.mode,
       theme: quiz.theme,
       questions: quiz.questions,
+      owner_token: quiz.ownerToken ?? null,
       created_at: quiz.createdAt,
     };
     const res = await fetch(`${sb.url}/rest/v1/quizzes`, {
@@ -129,6 +131,7 @@ export async function dbGetQuiz(id: string): Promise<Quiz | null> {
       mode: row.mode,
       theme: row.theme,
       questions: row.questions,
+      ownerToken: row.owner_token ?? undefined,
       createdAt: Number(row.created_at),
     };
   }
