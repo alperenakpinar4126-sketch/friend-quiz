@@ -17,6 +17,7 @@ import {
   ClipboardCheck,
   Send,
   Lock,
+  MessageCircle,
 } from "lucide-react";
 import { useLocale } from "@/components/LocaleProvider";
 import { ScoreCard } from "@/components/ScoreCard";
@@ -85,6 +86,7 @@ function PlayQuizContent() {
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
+  const [scoreUnlocked, setScoreUnlocked] = useState(false);
   const [answers, setAnswers] = useState<AnswerRecord[]>([]);
   const [leaderboard, setLeaderboard] = useState<Attempt[]>([]);
 
@@ -202,6 +204,7 @@ function PlayQuizContent() {
     setScore(0);
     setStreak(0);
     setBestStreak(0);
+    setScoreUnlocked(false);
     setAnswers([]);
     setOpenDrafts(quiz.questions.map(() => ""));
     setSelectedOption(null);
@@ -1107,16 +1110,62 @@ function PlayQuizContent() {
           animate={{ opacity: 1, scale: 1 }}
           className="space-y-8"
         >
-          <ScoreCard
-            quiz={quiz}
-            playerName={playerName.trim() || "Guest"}
-            playerAvatar={playerAvatar}
-            score={score}
-            correctCount={correctCount}
-            totalQuestions={quiz.questions.length}
-            bestStreak={bestStreak}
-            badgeKey={getBadgeKey(correctCount, quiz.questions.length)}
-          />
+          <div className="relative">
+            <div
+              className={
+                scoreUnlocked
+                  ? "transition-all duration-500"
+                  : "pointer-events-none select-none blur-md brightness-75 transition-all duration-500"
+              }
+            >
+              <ScoreCard
+                quiz={quiz}
+                playerName={playerName.trim() || "Guest"}
+                playerAvatar={playerAvatar}
+                score={score}
+                correctCount={correctCount}
+                totalQuestions={quiz.questions.length}
+                bestStreak={bestStreak}
+                badgeKey={getBadgeKey(correctCount, quiz.questions.length)}
+              />
+            </div>
+
+            {!scoreUnlocked && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-3xl bg-[#0b0d1f]/65 p-6 text-center backdrop-blur-sm">
+                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/20 text-3xl">
+                  🔒
+                </div>
+                <h3 className="text-2xl font-black text-white">
+                  {t.shareGateTitle}
+                </h3>
+                <p className="mt-2 max-w-xs text-sm text-white/80">
+                  {t.shareGateDesc}
+                </p>
+                <a
+                  href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
+                    `${quiz.creatorName}: ${t.tplGroupText}\n${typeof window !== "undefined" ? `${window.location.origin}/play/${quiz.id}` : ""}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    setScoreUnlocked(true);
+                    confetti({ particleCount: 110, spread: 80, origin: { y: 0.55 } });
+                  }}
+                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-extrabold text-white shadow-xl shadow-emerald-500/30 transition hover:scale-105 hover:bg-emerald-400"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  <span>{t.shareGateBtn}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setScoreUnlocked(true)}
+                  className="mt-3 text-xs font-semibold text-white/55 underline-offset-4 transition hover:text-white/85 hover:underline"
+                >
+                  {t.shareGateSkip}
+                </button>
+              </div>
+            )}
+          </div>
 
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
