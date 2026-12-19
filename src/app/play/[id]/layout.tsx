@@ -41,8 +41,8 @@ export async function generateMetadata({
         ? "Bu mu, O mu? (5 sn)"
         : "Klasik Kapışma (10 sn)";
 
-  const title = `${quiz.creatorName} seni teste davet ediyor!`;
-  const description = `${quiz.questions.length} soru • ${modeLabel} • Bakalım ${quiz.creatorName} seni ne kadar tanıyor? Hemen çöz ve liderlik tablosuna gir!`;
+  const title = `${quiz.creatorName}: Beni herkesten daha iyi tanıyor musun?`;
+  const description = `${quiz.questions.length} soru • ${modeLabel} • Hemen çöz ve liderlik tablosuna gir!`;
 
   return {
     title,

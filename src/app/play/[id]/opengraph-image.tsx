@@ -176,24 +176,24 @@ export default async function QuizOpengraphImage({
             <div
               style={{
                 display: "flex",
-                fontSize: "66px",
+                fontSize: "62px",
                 fontWeight: 900,
                 lineHeight: 1.05,
                 color: "#ffffff",
               }}
             >
-              {`${creator} seni`}
+              {`${creator}: Beni herkesten`}
             </div>
             <div
               style={{
                 display: "flex",
-                fontSize: "66px",
+                fontSize: "62px",
                 fontWeight: 900,
                 lineHeight: 1.05,
                 color: style.accentText,
               }}
             >
-              teste davet ediyor!
+              daha iyi tanıyor musun?
             </div>
           </div>
         </div>
