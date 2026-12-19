@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
-import { Globe, Sparkles, Check } from "lucide-react";
+import { Globe, Sparkles, Check, LayoutList } from "lucide-react";
 import { LOCALES } from "@/i18n/messages";
 import { useLocale } from "./LocaleProvider";
 
@@ -40,45 +40,55 @@ export function SiteHeader() {
           </div>
         </Link>
 
-        <div className="relative" ref={menuRef}>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-white/20"
-            aria-label="Change language"
+        <div className="flex items-center gap-2">
+          <Link
+            href="/dashboard"
+            className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-white/20"
           >
-            <Globe className="h-4 w-4 text-cyan-300" />
-            <span>{current.flag}</span>
-            <span className="hidden sm:inline">{current.name}</span>
-          </button>
+            <LayoutList className="h-4 w-4 text-fuchsia-300" />
+            <span className="hidden sm:inline">{t.navMyQuizzes}</span>
+          </Link>
 
-          {open && (
-            <div className="absolute end-0 mt-2 w-48 overflow-hidden rounded-2xl border border-white/15 bg-[#151833]/95 p-1.5 shadow-2xl backdrop-blur-xl">
-              {LOCALES.map((item) => (
-                <button
-                  key={item.code}
-                  type="button"
-                  onClick={() => {
-                    setLocale(item.code);
-                    setOpen(false);
-                  }}
-                  className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition ${
-                    item.code === locale
-                      ? "bg-white/15 text-white"
-                      : "text-white/75 hover:bg-white/10 hover:text-white"
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <span>{item.flag}</span>
-                    <span>{item.name}</span>
-                  </span>
-                  {item.code === locale && (
-                    <Check className="h-4 w-4 text-cyan-300" />
-                  )}
-                </button>
-              ))}
-            </div>
-          )}
+          <div className="relative" ref={menuRef}>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-white/20"
+              aria-label="Change language"
+            >
+              <Globe className="h-4 w-4 text-cyan-300" />
+              <span>{current.flag}</span>
+              <span className="hidden sm:inline">{current.name}</span>
+            </button>
+
+            {open && (
+              <div className="absolute end-0 mt-2 w-48 overflow-hidden rounded-2xl border border-white/15 bg-[#151833]/95 p-1.5 shadow-2xl backdrop-blur-xl">
+                {LOCALES.map((item) => (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => {
+                      setLocale(item.code);
+                      setOpen(false);
+                    }}
+                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition ${
+                      item.code === locale
+                        ? "bg-white/15 text-white"
+                        : "text-white/75 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span>{item.flag}</span>
+                      <span>{item.name}</span>
+                    </span>
+                    {item.code === locale && (
+                      <Check className="h-4 w-4 text-cyan-300" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </header>

@@ -184,9 +184,17 @@ export default function HomePage() {
       {/* Recent quizzes */}
       {recentQuizzes.length > 0 && (
         <section>
-          <h2 className="mb-4 text-lg font-extrabold tracking-tight text-white/95">
-            {t.recentTitle}
-          </h2>
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-lg font-extrabold tracking-tight text-white/95">
+              {t.recentTitle}
+            </h2>
+            <Link
+              href="/dashboard"
+              className="text-xs font-bold text-cyan-300 transition hover:text-cyan-200 hover:underline sm:text-sm"
+            >
+              {t.navMyQuizzes} →
+            </Link>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {recentQuizzes.map((quiz) => {
               const theme = THEMES[quiz.theme];
