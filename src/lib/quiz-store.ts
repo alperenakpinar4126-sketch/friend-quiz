@@ -171,6 +171,10 @@ export const DEMO_QUIZ: Quiz = {
     { id: "d4", presetId: "c_travel", correctIndex: 0 },
     { id: "d5", presetId: "c_pet_peeve", correctIndex: 0 },
     { id: "d6", presetId: "c_drink", correctIndex: 1 },
+    { id: "d7", presetId: "c_mood", correctIndex: 0 },
+    { id: "d8", presetId: "c_genre", correctIndex: 1 },
+    { id: "d9", presetId: "c_app", correctIndex: 0 },
+    { id: "d10", presetId: "c_gift", correctIndex: 3 },
   ],
 };
 
