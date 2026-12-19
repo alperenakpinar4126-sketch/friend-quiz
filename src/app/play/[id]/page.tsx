@@ -663,12 +663,26 @@ function PlayQuizContent() {
                         </span>
                       </div>
                       <div className="flex items-center gap-3 text-sm">
-                        <span className="text-xs font-semibold text-white/60">
-                          {entry.correctCount}/{entry.totalQuestions}
-                        </span>
-                        <span className="font-black text-cyan-300">
-                          {entry.score}
-                        </span>
+                        {quiz.mode === "open" ? (
+                          entry.status === "pending" ? (
+                            <span className="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-black text-amber-200">
+                              {t.pendingBadge}
+                            </span>
+                          ) : (
+                            <span className="font-black text-cyan-300">
+                              {entry.score}/{entry.totalQuestions * 10}
+                            </span>
+                          )
+                        ) : (
+                          <>
+                            <span className="text-xs font-semibold text-white/60">
+                              {entry.correctCount}/{entry.totalQuestions}
+                            </span>
+                            <span className="font-black text-cyan-300">
+                              {entry.score}
+                            </span>
+                          </>
+                        )}
                       </div>
                     </div>
                   );
@@ -753,33 +767,99 @@ function PlayQuizContent() {
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="space-y-6 rounded-3xl border border-white/15 bg-white/[0.06] p-8 text-center backdrop-blur-xl"
+          className="space-y-6"
         >
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-4xl shadow-xl">
-            💌
+          <div className="space-y-6 rounded-3xl border border-white/15 bg-white/[0.06] p-8 text-center backdrop-blur-xl">
+            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-4xl shadow-xl">
+              💌
+            </div>
+            <div>
+              <h2 className="text-2xl font-black text-white sm:text-3xl">
+                {t.openSubmittedTitle}
+              </h2>
+              <p className="mt-2 text-sm text-white/75">{t.openSubmittedDesc}</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={openOwnerPanel}
+                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-cyan-500 py-3.5 text-sm font-extrabold text-slate-950 transition hover:bg-cyan-400"
+              >
+                <ClipboardCheck className="h-4 w-4" />
+                <span>{t.ownerPanelBtn}</span>
+              </button>
+              <Link
+                href="/create?mode=open"
+                className={`flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r ${theme.gradient} py-3.5 text-sm font-extrabold text-white`}
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>{t.challengeBack}</span>
+              </Link>
+            </div>
           </div>
-          <div>
-            <h2 className="text-2xl font-black text-white sm:text-3xl">
-              {t.openSubmittedTitle}
-            </h2>
-            <p className="mt-2 text-sm text-white/75">{t.openSubmittedDesc}</p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <button
-              type="button"
-              onClick={openOwnerPanel}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-cyan-500 py-3.5 text-sm font-extrabold text-slate-950 transition hover:bg-cyan-400"
-            >
-              <ClipboardCheck className="h-4 w-4" />
-              <span>{t.ownerPanelBtn}</span>
-            </button>
-            <Link
-              href="/create?mode=open"
-              className={`flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r ${theme.gradient} py-3.5 text-sm font-extrabold text-white`}
-            >
-              <Sparkles className="h-4 w-4" />
-              <span>{t.challengeBack}</span>
-            </Link>
+
+          <ViralUnlockBar attempts={leaderboard} target={6} />
+
+          <div className="rounded-3xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur-xl">
+            <h3 className="mb-4 flex items-center gap-2 text-lg font-black text-white">
+              <Trophy className="h-5 w-5 text-amber-400" />
+              <span>{t.leaderboard}</span>
+            </h3>
+            <div className="space-y-2">
+              {Array.from({ length: Math.max(6, Math.min(8, leaderboard.length)) }).map(
+                (_, idx) => {
+                  const entry = leaderboard[idx];
+                  const medal =
+                    idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : idx + 1;
+                  if (!entry) {
+                    return (
+                      <div
+                        key={`sub-empty-${idx}`}
+                        className="flex items-center justify-between rounded-2xl border border-dashed border-white/10 bg-black/15 px-4 py-3 text-white/40"
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className="w-6 text-center text-sm font-black">
+                            {medal}
+                          </span>
+                          <Lock className="h-4 w-4" />
+                          <span className="text-xs font-semibold">
+                            {t.emptySlotLabel}
+                          </span>
+                        </div>
+                        <span className="text-xs font-bold">—</span>
+                      </div>
+                    );
+                  }
+                  return (
+                    <div
+                      key={entry.id}
+                      className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/25 px-4 py-3"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="w-6 text-center text-sm font-black text-white/60">
+                          {medal}
+                        </span>
+                        <span className="text-xl">{entry.playerAvatar}</span>
+                        <span className="font-bold text-white">
+                          {entry.playerName}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-3 text-sm">
+                        {entry.status === "pending" ? (
+                          <span className="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-black text-amber-200">
+                            {t.pendingBadge}
+                          </span>
+                        ) : (
+                          <span className="font-black text-cyan-300">
+                            {entry.score}/{entry.totalQuestions * 10}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                }
+              )}
+            </div>
           </div>
         </motion.div>
       )}
@@ -1159,12 +1239,26 @@ function PlayQuizContent() {
                         </span>
                       </div>
                       <div className="flex items-center gap-3 text-sm">
-                        <span className="text-xs font-semibold text-white/60">
-                          {entry.correctCount}/{entry.totalQuestions}
-                        </span>
-                        <span className="font-black text-cyan-300">
-                          {entry.score}
-                        </span>
+                        {quiz.mode === "open" ? (
+                          entry.status === "pending" ? (
+                            <span className="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-black text-amber-200">
+                              {t.pendingBadge}
+                            </span>
+                          ) : (
+                            <span className="font-black text-cyan-300">
+                              {entry.score}/{entry.totalQuestions * 10}
+                            </span>
+                          )
+                        ) : (
+                          <>
+                            <span className="text-xs font-semibold text-white/60">
+                              {entry.correctCount}/{entry.totalQuestions}
+                            </span>
+                            <span className="font-black text-cyan-300">
+                              {entry.score}
+                            </span>
+                          </>
+                        )}
                       </div>
                     </div>
                   );
