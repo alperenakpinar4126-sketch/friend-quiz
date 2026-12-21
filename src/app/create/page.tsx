@@ -14,6 +14,7 @@ import {
   Trash2,
   ArrowLeft,
   ArrowRight,
+  Shuffle,
 } from "lucide-react";
 import { useLocale } from "@/components/LocaleProvider";
 import { ViralUnlockBar } from "@/components/ViralUnlockBar";
@@ -84,6 +85,20 @@ function CreateQuizContent() {
       delete next[presetId];
       return next;
     });
+  };
+
+  const handlePickRandom = () => {
+    const pool = [...presetsForMode];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const chosen = pool.slice(0, Math.min(10, pool.length));
+    const nextMap: Record<string, number> = {};
+    for (const q of chosen) {
+      nextMap[q.id] = mode === "open" ? 0 : 0;
+    }
+    setSelectedPresets(nextMap);
   };
 
   const handleAddCustom = () => {
@@ -374,9 +389,19 @@ function CreateQuizContent() {
             <span className="text-white/80">
               {mode === "open" ? t.openSelectHint : t.selectQuestionsHint}
             </span>
-            <span className="rounded-full bg-fuchsia-500/25 px-3 py-1 font-bold text-fuchsia-200">
-              {totalSelected} {t.selectedCount}
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handlePickRandom}
+                className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-500/15 px-3 py-1 text-xs font-extrabold text-cyan-200 transition hover:bg-cyan-500/25"
+              >
+                <Shuffle className="h-3.5 w-3.5" />
+                <span>{locale === "tr" ? "Rastgele 10" : "Random 10"}</span>
+              </button>
+              <span className="rounded-full bg-fuchsia-500/25 px-3 py-1 text-xs font-bold text-fuchsia-200">
+                {totalSelected} {t.selectedCount}
+              </span>
+            </div>
           </div>
 
           {presetsForMode.map((preset) => {

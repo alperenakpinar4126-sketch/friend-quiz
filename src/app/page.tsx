@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useLocale } from "@/components/LocaleProvider";
 import { AdSlot } from "@/components/AdSlot";
+import { HeroMiniQuiz } from "@/components/HeroMiniQuiz";
 import { getSavedQuizzes, THEMES, type Quiz } from "@/lib/quiz-store";
 
 export default function HomePage() {
@@ -97,6 +98,9 @@ export default function HomePage() {
             {t.featureCard}
           </span>
         </div>
+
+        {/* Live 1-tap mini quiz for instant engagement */}
+        <HeroMiniQuiz />
       </section>
 
       {/* Game modes */}

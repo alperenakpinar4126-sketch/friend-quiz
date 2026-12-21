@@ -23,6 +23,18 @@ const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 function detectInitialLocale(): Locale {
   if (typeof window === "undefined") return "en";
+  try {
+    const paramLang = new URLSearchParams(window.location.search)
+      .get("lang")
+      ?.slice(0, 2)
+      .toLowerCase() as Locale | undefined;
+    if (paramLang && LOCALES.some((l) => l.code === paramLang)) {
+      window.localStorage.setItem(STORAGE_KEY, paramLang);
+      return paramLang;
+    }
+  } catch {
+    // ignore URL parse errors
+  }
   const saved = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
   if (saved && LOCALES.some((l) => l.code === saved)) return saved;
   const nav = (window.navigator.language || "en").slice(0, 2).toLowerCase();
